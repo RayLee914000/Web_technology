@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="vue.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <img src="" alt="LOGO">
+            <h1>臺灣人工智慧公會管理系統</h1>
+        </header>
+        <hr>
+        <div class="menu">
+            <button onclick="location='index.html'">首頁</button>
+            <button>展示A</button>
+            <button>展示B</button>
+            <button>GTIN批次驗證</button>
+            <button>產品查詢</button>
+            <button onclick="location='admin.html'">管理</button>
+        </div>
+        <hr>
+        <div class="form">
+            <div>
+                <p>帳號</p>
+                <input type="text" v-model="account">
+            </div>
+            <div>
+                <p>密碼</p>
+                <input type="text" v-model="password">
+            </div>
+            <div class="row" v-for="i in 3">
+                <div v-for="j in 3">
+                    <div class="box" v-if="!verify[(i-1)*3 + j - 1]" @click="verify[(i-1)*3 + j - 1] = !verify[(i-1)*3 + j - 1]">
+                        {{array[(i-1)*3 + j - 1]}}
+                    </div>
+                    <div class="box" v-else style="background-color: aqua;"  @click="verify[(i-1)*3 + j - 1] = !verify[(i-1)*3 + j - 1]">
+                        {{array[(i-1)*3 + j - 1]}}
+                    </div>
+                </div>
+                <!-- <div v-for="j in 3" class="box">{{array[(i-1)*3 + j - 1][0]}}</div> -->
+            </div>
+            <button @click="getVerify">重整驗證碼</button>
+            <button @click="login">登入</button>
+        </div>
+    </div>
+    <script>
+        const {ref, onMounted} = Vue
+        Vue.createApp({
+            setup(){
+                let account = ref("")
+                let password = ref("")
+                let array = ref([])
+                let verify = ref([false,false,false,false,false,false,false,false,false])
+                
+                const getVerify = async() => {
+                    array.value = [];
+                    let request = await fetch("api.php?action=getVerify")
+                    let json = await request.json()
+                    array.value = json
+                    // json.forEach(element => {
+                    //     array.value.push([element, false])
+                    // });
+                }
+
+                const login = async() => {
+                    let data = ref([]);
+                    for(let i = 0; i < 9; i++){
+                        if(verify.value[i])
+                            data.value.push(array.value[i])
+                    }
+                    let form = new FormData()
+                    form.append("account", account.value);
+                    form.append("password", password.value);
+                    form.append("verify", data.value);
+                    let request = await fetch("api.php?action=login", {
+                        method:"post",
+                        body: form
+                    })
+                    let json = await request.json()
+                    if(json != "success"){
+                        alert(json)
+                    }else{
+                        location.href='manage.html'
+                    }
+                }
+
+                onMounted(() => {
+                    getVerify()
+                    
+                })
+                return {array, account, password, verify, login, getVerify}
+            }
+        }).mount("#app")
+    </script>
+</body>
+</html>

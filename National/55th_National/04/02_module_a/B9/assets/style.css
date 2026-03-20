@@ -1,0 +1,48 @@
+:root{
+    --v: 50%
+}
+img, input, div{
+    position: absolute;
+    height: 431px;
+    width: 647px;
+}
+.a{
+    clip-path: inset(0 calc(1 - var(--v)) 0 0);
+}
+.b{
+    clip-path: inset(0 0 0 var(--v));
+}
+input{
+    -webkit-appearance: none;
+    background: transparent;
+    z-index: 10;
+}
+input::-webkit-slider-thumb{
+    -webkit-appearance: none;
+    background: url("splitter.svg");
+    height: 431px;
+    width: 30px;
+}
+div:hover{
+    filter: brightness(0.8);
+}
+div:hover::before{
+    content: "before";
+    position: absolute;
+    top: calc(50% - 15px);
+    left: 0;
+    z-index: 10;
+    background: rgba(0,0,0,0.3);
+    color: white;
+    padding: 5px;
+}
+div:hover::after{
+    content: "after";
+    position: absolute;
+    top: calc(50% - 15px);
+    right: 0;
+    z-index: 10;
+    background: rgba(0,0,0,0.3);
+    color: white;
+    padding: 5px;
+}

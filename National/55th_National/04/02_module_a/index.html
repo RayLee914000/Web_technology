@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>02_Module_a</title>
+    <script src="vue.global.js"></script>
+</head>
+<body>
+<div id="app">
+    <div v-for="item,idx in data" @click="go(item)" style="display: flex; flex-direction: column;">
+        <a :href="item">{{item}}</a>
+        <img :src="'image/' + image[idx]" alt="" v-if="image[idx]!=''" style="width: 150px">
+        <h2 v-else>沒做</h2>
+    </div>
+</div>
+<script>
+    const {ref} = Vue
+    Vue.createApp({
+        setup(){
+            let data = ref(["A6","A13","A22","B9", "B35", "B39", "C1", "C7", "C9", "C11", "C16", "D5", "D18", "D19", "D20"])
+            let image = ref(["img.png","img_1.png","img_2.png","img_3.png","img_5.png", "img_4.png","","","","","","","","","",""])
+            const go = (idx) => {
+                location.href=idx
+            }
+            return{data, image, go}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

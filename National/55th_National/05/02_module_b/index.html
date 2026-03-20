@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue.global.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <nav>
+        <h1>WELCOME LYON</h1>
+    </nav>
+    <my-tab></my-tab>
+</div>
+<script>
+    class tab extends HTMLElement{
+        constructor() {
+            super();
+            this.innerHTML = `<h1>Hello</h1>`
+        }
+    }
+    customElements.define("my-tab", tab)
+</script>
+<script>
+    const {ref, onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            onMounted(() => {
+                // let video = document.querySelector("video")
+                // let obs = new IntersectionObserver((entries) => {
+                //     let entry = entries[0]
+                //     if(entry.intersectionRatio >= 0.5)
+                //         video.play()
+                //     else if(entry.intersectionRatio === 0)
+                //         video.pause()
+                // }, {threshold: [0, 0.5]})
+                // obs.observe(video)
+
+                let video = document.querySelector("video")
+                let obs = new IntersectionObserver((entries) => {
+                    let entry = entries[0]
+                    if(entry.intersectionRatio >= 0.5)
+                        video.play()
+                    else if(entry.intersectionRatio === 0)
+                        video.pause()
+                }, { threshold: [0, 0.5]})
+                obs.observe(video)
+            })
+            return {}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

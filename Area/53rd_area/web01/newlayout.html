@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .option{
+            display: flex;
+            width:600px;
+            height:75px;
+            align-items: center;
+
+            justify-content: space-around;
+            border: 3px solid black;
+            border-radius: 8px;
+        }
+        .option>div{
+            padding:5px 15px 5px 15px;
+            background:lightgray;
+            border-radius: 8px;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <h1>新噌版型</h1>
+    <div class="btn">
+        <div @click="success">確定</div>
+        <div onclick="location.href='store.php?page=layout'">返回</div>
+    </div>
+    <div class="body">
+        <div class="box">
+            <div @mouseup="up(1)">
+                <div v-for="item,idx in array[1]" :class="item" @mousedown="down(1,idx)">
+                    <p v-if="item=='name'">商品名稱</p>
+                    <p v-if="item=='introduction'">商品簡介</p>
+                    <p v-if="item=='link'">相關連結</p>
+                    <p v-if="item=='money'">費用</p>
+                    <p v-if="item=='date'">發佈日期</p>
+                    <p v-if="item=='img'">圖片</p>
+                </div>
+            </div>
+            <div @mouseup="up(2)">
+                <div v-for="item,idx in array[2]" :class="item" @mousedown="down(2,idx)">
+                    <p v-if="item=='name'">商品名稱</p>
+                    <p v-if="item=='introduction'">商品簡介</p>
+                    <p v-if="item=='link'">相關連結</p>
+                    <p v-if="item=='money'">費用</p>
+                    <p v-if="item=='date'">發佈日期</p>
+                    <p v-if="item=='img'">圖片</p>
+                </div>
+            </div>
+        </div>
+        <div class="option" @mouseup="up(0)">
+            <div v-for="item,idx in array[0]" @mousedown="down(0,idx)">
+                <p v-if="item=='name'">商品名稱</p>
+                <p v-if="item=='introduction'">商品簡介</p>
+                <p v-if="item=='link'">相關連結</p>
+                <p v-if="item=='money'">費用</p>
+                <p v-if="item=='date'">發佈日期</p>
+                <p v-if="item=='img'">圖片</p>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const {reactive} = Vue
+    Vue.createApp({
+        setup(){
+            array = reactive([["name","introduction","img","link","money","date"],[],[]])
+            let layer = undefined
+            let idx = undefined
+            const down = (down_layer,down_idx) => {
+                layer = down_layer
+                idx = down_idx
+            }
+            const up = (p) => {
+                if(layer==p||layer==undefined) return
+                array[p].push(array[layer][idx])
+                array[layer].splice(idx,1)
+            }
+            const success = () => {
+                if(array[0].length==0){
+                    let d = []
+                    array[1].forEach((e) => d.push(e))
+                    d.push("")
+                    array[2].forEach((e) => d.push(e))
+                    let data = new FormData()
+                    data.append("data",JSON.stringify(d))
+                    fetch("api.php?newlayout",{method:"post",body:data})
+                    location.href='store.php?page=layout'
+                }else{
+                    alert("請將所有元件放入")
+                }
+            }
+            return{array,down,up,success}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

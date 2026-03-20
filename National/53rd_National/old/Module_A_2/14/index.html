@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <script src="vue3.js"></script>
+    <style>
+        #app{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .px{
+            width: 25px;height: 25px;
+            border: 1px solid black;
+        }
+        .color{
+            width: 25px;height: 25px;
+            border: 5px solid var(--bdr);
+            border-radius: 50px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <div v-for="i in 16" style="display: flex">
+        <div v-for="j in 16" class="px" :style="{'background':'#'+px[(i-1)*16+j-1]}" @click="px[(i-1)*16+j-1]=c"></div>
+    </div>
+    <div v-for="item in color" style="display: flex">
+        <div class="color" v-for="i in item" :style="{'background':'#'+i,'--bdr':(c==i)?'#ffff00':'#808080'}" @click="c=i"></div>
+    </div>
+</div>
+<script>
+    const {ref,reactive,onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            let px = reactive([])
+            let color = reactive([['000', '088', '00d', '438', '800', '888', '8cf', 'aa2'], ['b82', 'c18', 'fbb', 'e00', 'fd0', 'feb', 'ddd', 'fff']])
+            let c = ref("000")
+            onMounted(() => {
+                for(let i=0;i<16*16;i++)px.push("fff")
+            })
+            return{px,color,c}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+*{
+    font-family: Calibri;
+}
+body{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    background: #f2f2f2;
+}
+header{
+    background: #ededed;
+    height: 30vh;
+    width: 100%;
+}
+h1{
+    background: black;
+    font-size: 45px;
+    color: white;
+    padding: 10px 20px;
+    position: relative;
+    margin: 0;
+    top: -35px;
+}
+ul{
+    margin-top: 20px;
+    width: 50%;
+    background: white;
+    padding: 30px 30px 30px 50px;
+}
+li{
+    font-size: 20px;
+}
+li > a{
+    color: #0001de;
+    text-decoration: none;
+    margin-bottom: 0;
+}
+li > p {
+    margin-top: 0;
+}
+.box{
+    width: 100%;
+    display: flex;
+    align-items: start;
+    justify-content: end;
+}
+.search{
+    width: 30%;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    margin-top: 20px;
+    padding: 30px;
+}

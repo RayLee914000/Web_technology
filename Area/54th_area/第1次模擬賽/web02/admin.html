@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="vue3.js"></script>
+</head>
+<body>
+<div id="app">
+    <nav>
+        <div onclick="location.href='index.html'">首頁</div>
+        <div onclick="location.href='comment.html'">訪客留言</div>
+        <div onclick="location.href='book.html'">訪客訂房</div>
+        <div onclick="location.href='order.html'">訪客訂餐</div>
+        <div onclick="location.href='transport.html'">交通資訊</div>
+        <div onclick="location.href='admin.php'">網站管理</div>
+    </nav>
+    <div class="title" style="justify-content: center">
+        <div :class="(select == 'comment')?'btn':'cancel'" @click="select='comment'">留言管理</div>
+        <div :class="(select == 'book')?'btn':'cancel'" @click="select='book'">訂房管理</div>
+    </div>
+    <div class="box" style="overflow-y: auto">
+        <div class="content" style="height: 75px"  v-if="select=='comment'">
+            <div>姓名</div>
+            <div>E-mail</div>
+            <div>電話</div>
+        </div>
+        <div class="content" v-if="select=='comment'" v-for="(item, idx) in comments">
+            <div>{{item.name}}</div>
+            <div>{{item.email}}</div>
+            <div>{{item.phone}}</div>
+        </div>
+        <div class="content" style="height: 75px"  v-if="select=='book'" >
+            <div>RoomID</div>
+            <div>姓名</div>
+            <div>E-mail</div>
+            <div>電話</div>
+        </div>
+        <div class="content" v-if="select=='book'" v-for="(item, idx) in books">
+            <div>{{item.roomid}}</div>
+            <div>{{item.name}}</div>
+            <div>{{item.email}}</div>
+            <div>{{item.phone}}</div>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, reactive, onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            let select = ref("comment")
+            let comments = reactive([])
+            let books = reactive([])
+
+            onMounted(async() => {
+                let resquest = await fetch("api.php?get_all_comment")
+                let json = await resquest.json()
+                json.forEach(e => {
+                    comments.push(e)
+                })
+                resquest = await fetch("api.php?get_all_book")
+                json = await resquest.json()
+                json.forEach(e => {
+                    books.push(e)
+                })
+            })
+
+            return{select, comments, books}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+    .content{
+        width: 80%; height: 150px;
+        background: cornflowerblue;
+        border-radius: 8px;
+        margin: 10px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+    }
+</style>

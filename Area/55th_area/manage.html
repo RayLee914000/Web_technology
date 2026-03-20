@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="vue.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <img src="" alt="LOGO">
+            <h1>臺灣人工智慧公會管理系統</h1>
+        </header>
+        <hr>
+        <div class="menu">
+            <button onclick="location='index.html'">首頁</button>
+            <button>展示A</button>
+            <button>展示B</button>
+            <button>GTIN批次驗證</button>
+            <button>產品查詢</button>
+            <button onclick="location='admin.html'">管理</button>
+        </div>
+        <hr>
+        <div class="menu">
+            <button v-if="page != 0" @click="page = 0">會員管理</button>
+            <button style="background-color: aqua;" v-else>會員管理</button>
+            <button v-if="page != 1" @click="page = 1">產品管理</button>
+            <button style="background-color: aqua;" v-else>產品管理</button>
+            <button v-if="page != 2" @click="page = 2">會員產品關聯</button>
+            <button style="background-color: aqua;" v-else>會員產品關聯</button>
+        </div>
+        <div>
+            <div v-if="page == 0">
+                <table>
+                    <tr>
+                        <td>公司編號</td>
+                        <td>公司名稱</td>
+                        <td>公司電話號碼</td>
+                        <td>公司電子郵件地址</td>
+                        <td>擁有者姓名</td>
+                    </tr>
+                    <tr v-for="item in member">
+                        <td>{{item['company_id']}}</td>
+                        <td>{{item['name']}}</td>
+                        <td>{{item['phone']}}</td>
+                        <td>{{item['email']}}</td>
+                        <td>{{item['owner']}}</td>
+                    </tr>
+                </table>
+            </div>
+            <div>
+
+            </div>
+            <div>
+
+            </div>
+        </div>
+    </div>
+    <script>
+        const {ref, onMounted} = Vue
+        Vue.createApp({
+            setup(){
+                let page = ref(0)
+                let member = ref([])
+
+                const getMember = async() => {
+                    let request = await fetch("api.php?action=getMember")
+                    member.value = await request.json()
+                }
+                onMounted(() => {
+                    getMember()
+                })
+                return {page, member}
+            }
+        }).mount("#app")
+    </script>
+</body>
+</html>

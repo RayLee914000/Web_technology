@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <nav>
+        <h1>快樂旅遊網</h1>
+        <a href="index.html">首頁</a>
+        <a href="comment.html">訪客留言</a>
+        <a href="book.html">訪客訂房</a>
+        <a href="order.html">訪客訂餐</a>
+        <a href="transport.html">交通資訊</a>
+        <a href="admin.php">網站管理</a>
+    </nav>
+    <div class="title">
+        <h1>進階驗證</h1>
+    </div>
+    <div class="box">
+        <div v-for="i in 2" style="width: 80%; display: flex; justify-content: space-around;">
+            <div class="card" v-for="j in 4" @click="select((i-1)*4+j-1)">
+                <h1 v-if="state[(i-1)*4+j-1]||chk.includes((i-1)*4+j-1)" >{{arr[(i-1)*4+j-1]}}</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            let success = ref("A")
+            let arr = ref([])
+            let chk = ref([])
+            let state = ref([false, false, false, false, false, false, false, false])
+            const select = (i) => {
+                if(state.value[i]) return
+                chk.value.push(i)
+                if(chk.value.length == 2){
+                    setTimeout(() => {
+                        if(arr.value[chk.value[0]] == arr.value[chk.value[1]]){
+                            state.value[chk.value[0]] = true
+                            state.value[chk.value[1]] = true
+                            if(!state.value.includes(false))alert("驗證成功")
+                            // if(arr.value[chk.value[0]] == success.value)alert("驗證成功")
+                        }
+                        chk.value = []
+                    }, 300)
+                }
+            }
+            onMounted(async() => {
+                let resquest = await fetch(`api.php?verify`)
+                arr.value = await resquest.json()
+            })
+            return {arr, state, chk, select}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+.card{
+    width: 180px; height: 130px;
+    border: 1px solid black;
+    border-radius: 8px;
+    background: cornflowerblue;
+    color: white;
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px;
+    cursor: pointer;
+}
+</style>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <nav>
+        <h1>快樂旅遊網</h1>
+        <a href="index.html">首頁</a>
+        <a href="comment.html">訪客留言</a>
+        <a href="book.html">訪客訂房</a>
+        <a href="order.html">訪客訂餐</a>
+        <a href="transport.html">交通資訊</a>
+        <a href="login.php">網站管理</a>
+    </nav>
+    <div class="title">
+        <h1>訪客訂餐</h1>
+    </div>
+    <div class="box">
+        <div style="width: 75%; display: grid; grid-template-columns: repeat(2, 1fr);">
+            <div class="menu" v-for="item in menu">
+                <div>{{item.main}}</div>
+                <div>{{item.pice}}</div>
+                <div>
+                    <button class="btn" @click="item.number++">+</button>
+                    {{item.number}}
+                    <button class="btn" @click="(item.number!=0)&&item.number--">-</button>
+                </div>
+            </div>
+        </div>
+        <h2 style="font-size: 25px;">總價為：{{sum}}</h2>
+        <div class="send">
+            <button class="important" @click="send">送出</button>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, computed, onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            let menu = ref([{
+                "main" : "義大利麵",
+                "pice" : 120,
+                "number" : 0
+            },{
+                "main" : "焗飯",
+                "pice" : 100,
+                "number" : 0
+            },{
+                "main" : "可樂",
+                "pice" : 35,
+                "number" : 0
+            },{
+                "main" : "紅茶",
+                "pice" : 30,
+                "number" : 0
+            }])
+            let sum = computed(() => {
+                let s = 0
+                menu.value.forEach(e => s += e.pice * e.number);
+                return s
+            })
+            const send = async() => {
+                let content = []
+                menu.value.forEach(e => {
+                    if(e.number!=0) content.push(e.main + "*" + e.number)
+                })
+                if(sum.value != 0){
+                    if(confirm(`您點的餐點為：${content.toString()}；總價為：${sum.value}`)){
+                        let resquest = await fetch(`api.php?new_order&content=${content.toString()}&sum=${sum.value}`)
+                        location.reload()
+                    }
+                }else{
+                    alert("請選擇餐點")
+                }
+            }
+            return {menu, sum, send}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+    .menu{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border: 1px solid cornflowerblue;
+        border-radius: 8px;
+        margin: 10px;
+    }
+    .menu > div{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>

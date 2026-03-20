@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="vue.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <nav class="w-90">
+            <img src="media_files/images/logo.svg" alt="">
+            <div>
+                <a href="#regional">分區導覽</a>
+                <a href="#culture">體驗行程</a>
+                <a href="#practical">實用資訊</a>
+                <a href="#main">重要資訊</a>
+                <a href="#form">聯絡我們</a>
+            </div>
+        </nav>
+        <div id="main_view" class="w-90">
+            <h1>台灣：小島嶼，大冒險</h1>
+            <h2>從大理石峽谷到霓虹夜晚——探索四大區域，發掘無窮體驗。</h2>
+            <button>探索區域</button>
+        </div>
+        <div class="w-90" id="regional">
+            <h2>分區導覽</h2>
+            <h3>點擊地圖上的區域進行探索。</h3>
+            <div class="regional">
+                <div class="regional_map">
+                    <div>
+                        <div class="north"></div>
+                        <div class="central"></div>
+                        <div class="south"></div>
+                        <div class="east"></div>
+                    </div>
+                </div>
+                <div class="regional_item">
+                    <div class="card">
+                        <h3>北部</h3>
+                        <p>詳細</p>
+                    </div>
+                    <div class="card">
+                        <h3>北部</h3>
+                        <p>詳細</p>
+                    </div>
+                    <div class="card">
+                        <h3>北部</h3>
+                        <p>詳細</p>
+                    </div>
+                    <div class="card">
+                        <h3>北部</h3>
+                        <p>詳細</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="w-90">
+            <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                <h2>文化與美食體驗</h2>
+                <div>
+                    <button>文化體驗</button>
+                    <button>在地美食</button>
+                </div>
+            </div>
+            <div id="culture">
+                <div>
+                    <img src="media_files/images/culinary-1.jpg" alt="">
+                </div>
+                <div class="culture_content">
+                    <h2>阿里山茶道</h2>
+                    <h3>品嚐高山烏龍茶並學習沖泡技藝。</h3>
+                    <button>詢問此體驗</button>
+                </div>
+            </div>
+        </div>
+        <div class="w-90">
+            <h2>實用資訊</h2>
+            <h3>整理行囊——讓旅行變得簡單。</h3>
+            <div>
+                <button>交通</button>
+                <button>住宿</button>
+                <button>購物</button>
+            </div>
+            <div id="practical">
+                <div>
+                    <img src="media_files/icons/icon-bag.svg" alt="">
+                    <p>123456</p>
+                </div>
+                <div>
+                    <img src="media_files/icons/icon-bag.svg" alt="">
+                    <p>123456</p>
+                </div>
+                <div>
+                    <img src="media_files/icons/icon-bag.svg" alt="">
+                    <p>123456</p>
+                </div>
+            </div>
+        </div>
+        <div class="w-90">
+            <h2>重要資訊</h2>
+            <h3>台灣之旅的官方支援與關鍵聯絡方式。</h3>
+            <div id="main">
+                <div>
+                    <h3>中華民國交通部觀光署</h3>
+                    <p>+886-2-0000-0000</p>
+                    <p>info@example.com example.com</p>
+                </div>
+                <div>
+                    <h3>中華民國交通部觀光署</h3>
+                    <p>+886-2-0000-0000</p>
+                    <p>info@example.com example.com</p>
+                </div>
+                <div>
+                    <h3>中華民國交通部觀光署</h3>
+                    <p>+886-2-0000-0000</p>
+                    <p>info@example.com example.com</p>
+                </div>
+                <div class="download">
+                    <h3>中華民國交通部觀光署</h3>
+                    <p>+886-2-0000-0000</p>
+                    <p>info@example.com example.com</p>
+                    <button>下載旅遊手冊 (PDF)</button>
+                </div>
+            </div>
+        </div>
+        <div class="w-90" id="form">
+            <h2>旅遊諮詢</h2>
+            <h3>獲取專屬於您的台灣冒險規劃建議。</h3>
+            <div>
+                <div>
+                    <p>姓名</p>
+                    <input type="text" placeholder="">
+                </div>
+                <div>
+                    <p>姓名</p>
+                    <input type="text" placeholder="">
+                </div>
+                <div>
+                    <p>姓名</p>
+                    <input type="text" placeholder="">
+                </div>
+                <div>
+                    <p>姓名</p>
+                    <input type="text" placeholder="">
+                </div>
+                <div class="textarea">
+                    <p>姓名</p>
+                    <textarea placeholder=""></textarea>
+                </div>
+                <div class="form_btn">
+                    <button>送出</button>
+                </div>
+            </div>
+        </div>
+        <footer class="w-90">
+            <div style="align-items: end">
+                <img src="media_files/images/logo.svg" alt="" style="height: 50px;">
+                <div>
+                    <img src="media_files/icons/icon-facebook.svg" alt="">
+                    <img src="media_files/icons/icon-instagram.svg" alt="">
+                    <img src="media_files/icons/icon-youtube.svg" alt="">
+                </div>
+            </div>
+             <hr>
+            <div style="align-items: center;">
+                <p>© 2026 探索台灣 (Taiwan Explorer)</p>
+                <div >
+                    <a href="#">隱私權政策</a>
+                    <a href="#">條款與細則</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script>
+        const {} = Vue
+        Vue.createApp({
+            setup(){
+                
+                return {}
+            }
+        }).mount("#app")
+    </script>
+</body>
+</html>

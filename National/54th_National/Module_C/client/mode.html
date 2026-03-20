@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <h1 style="margin-bottom: 50px;font-size: 50px;">線上五子棋</h1>
+    <h2 class="PlayerName">{{Player.name}}</h2>
+    <div style="display: flex; width: 85%; justify-content: space-around" v-if="!RoomState">
+        <div class="box" @click="createRoom">
+            <h2>建立遊戲室</h2>
+        </div>
+        <div class="box" @click="joinRoom">
+            <h2>加入遊戲室</h2>
+        </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); width: 1200px; grid-gap: 50px" v-else>
+        <div class="RoomList" v-for="item in RoomList">
+            <h3>{{item.name}}</h3>
+            <p>{{item.playerCount}}/2</p>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, reactive, onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            const ws = ref(null)
+            const Player = ref({})
+            const RoomList = ref([])
+            const RoomState = ref(false)
+
+            const createRoom = () => {
+                let n = prompt("請輸入遊戲室名稱")
+                if(n === null) return false
+                if(n === "") alert("請勿輸入空值")
+                else{
+                    ws.value.send(JSON.stringify({
+                        action: "create-room",
+                        name: n
+                    }))
+                    ws.value.onmessage = (event) => {
+                        let data = JSON.parse(event.data)
+                        console.log(data)
+                        ws.value.send(JSON.stringify({
+                            action: "join-room",
+                            room_id: data.room_id,
+                            nickname: Player.value.name
+                        }))
+                        ws.value.onmessage = () => {
+                            location.href="room.html"
+                        }
+                    }
+                }
+            }
+            const joinRoom = () => {
+                ws.value.send(JSON.stringify({ action:"list-rooms" }))
+                ws.value.onmessage = (event) => {
+                    RoomList.value = JSON.parse(event.data).rooms
+                }
+                RoomState.value = true
+            }
+            const join = () => {
+
+            }
+            onMounted(async () => {
+                ws.value = await new WebSocket("ws://127.54.54.54:1022")
+                 ws.value.onopen = () => {
+                     ws.value.send(JSON.stringify({
+                         "action" : "getPlayer",
+                         "nickname": localStorage.getItem("Player")
+                     }))
+                     ws.value.onmessage = (event) => {
+                         Player.value = JSON.parse(event.data).data
+                     }
+                }
+            })
+            return {Player, createRoom, joinRoom, join, RoomList, RoomState}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

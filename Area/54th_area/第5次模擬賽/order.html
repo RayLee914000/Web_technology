@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">'
+    <script src="vue3.js"></script>
+</head>
+<body>
+<div id="app">
+    <nav>
+        <h1>快樂旅遊網</h1>
+        <a href="index.html">首頁</a>
+        <a href="comment.html">訪客留言</a>
+        <a href="book.html">訪客訂房</a>
+        <a href="order.html">訪客訂餐</a>
+        <a href="transport.html">交通資訊</a>
+        <a href="login.php">網站管理</a>
+    </nav>
+    <div class="title">
+        <h1>訪客訂餐</h1>
+    </div>
+    <div class="box">
+        <div style="width: 95%; display: flex;justify-content: space-between;align-items: center;">
+            <fieldset>
+                <legend>主餐</legend>
+                <div v-for="i in 2">
+                    <div>{{menu[i-1]}}</div>
+                    <div>{{pice[i-1]}}</div>
+                    <div style="display: flex;align-items: center">
+                        <button class="btn" @click="num[i-1]++">+</button>
+                        {{num[i-1]}}
+                        <button class="btn" @click="(num[i-1]!=0)?num[i-1]--:true">-</button>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>主餐</legend>
+                <div v-for="i in 2">
+                    <div>{{menu[i+1]}}</div>
+                    <div>{{pice[i+1]}}</div>
+                    <div style="display: flex;align-items: center">
+                        <button class="btn" @click="num[i+1]++">+</button>
+                        {{num[i+1]}}
+                        <button class="btn" @click="(num[i+1]!=0)?num[i+1]--:true">-</button>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <h2>總價：{{sum}}</h2>
+        <div class="send">
+            <button class="important" @click="send">送出</button>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, onMounted, computed} = Vue
+    Vue.createApp({
+        setup(){
+            let menu = ref(["義大利麵","焗飯","可樂","紅茶"])
+            let pice = ref([120,100,35,30])
+            let num = ref([0,0,0,0])
+
+            let sum = computed(() => {
+                let s = 0
+                for(let i = 0; i< 4; i++){
+                    s+=pice.value[i]*num.value[i]
+                }
+                return s
+            })
+            let send = async () => {
+                let content = []
+                let s = 0
+                for(let i = 0; i< 4; i++){
+                    if(num.value[i]!=0){
+                        content.push(menu.value[i]+"*"+num.value[i])
+                    }
+                    s+=pice.value[i]*num.value[i]
+                }
+                alert(`您的餐點為：${content.toString()}；總價為：${s}`)
+                let resquest = await fetch(`api.php?new_order&content=${content.toString()}&sum=${s}`)
+                // location.reload()
+            }
+            return{menu, pice, num, sum, send}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+    fieldset{
+        border: 1px solid cornflowerblue;
+        border-radius: 8px;
+        padding: 10px;
+    }
+    legend{
+        color: cornflowerblue;
+    }
+    fieldset > div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 10px;
+    }
+    fieldset> div > div{
+        width: 150px;
+        text-align: center;
+    }
+</style>

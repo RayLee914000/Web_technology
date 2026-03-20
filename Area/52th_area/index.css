@@ -1,0 +1,16 @@
+body{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}.box{
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid black;
+    width: 500px;height: 600px;
+    border-radius: 20px;
+}
+.box p{
+    display:inline;
+}

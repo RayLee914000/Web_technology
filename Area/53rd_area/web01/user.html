@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #app{
+            min-height: 100vh;
+        }
+        .body>div{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="body">
+            <h1 v-if="value[0]==0">新增會員</h1>
+            <h1 v-else>修改會員</h1>
+            <div>
+                <p>帳號：</p>
+                <input type="text" v-model="value[1]">
+            </div>
+            <div>
+                <p>密碼：</p>
+                <input type="text" v-model="value[2]">
+            </div>
+            <div>
+                <p>姓名：</p>
+                <input type="text" v-model="value[3]">
+            </div>
+            <div>
+                <p>權限：</p>
+                <select v-model="value[4]">
+                    <option value="0">一般使用者</option>
+                    <option value="1">管理者</option>
+                </select>
+            </div>
+            <div class="btn">
+                <div @click="success">確定</div>
+                <div onclick="location.href='member.html'">取消</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const {reactive,onMounted} = Vue
+        Vue.createApp({
+            setup(){
+                value = reactive([])
+                onMounted(() => {
+                    let getv = localStorage.getItem("data")
+                    JSON.parse(getv).forEach((e) => value.push(e))
+                })
+                const success = async () => {
+                    let regular = /[^0-9a-zA-Z]/
+                    value.forEach((e) => {
+                        if(regular.test(e)){
+                            alert("請勿輸入特殊字元")
+                            return
+                        }
+                    })
+                    let data = new FormData()
+                    data.append("data",JSON.stringify(value))
+                    let res
+                    if(value[0]==0){
+                        res = await fetch("api.php?newuser",{method:"post",body:data})
+                    }else{
+                        res = await fetch("api.php?setuser",{method:"post",body:data})
+                    }
+                    let message = await res.json()
+                    if(message!="成功") alert("帳號重複")
+                    else location.href='member.html'
+                }
+                return{value,success}
+            }
+        }).mount("#app")
+    </script>
+</body>
+</html>

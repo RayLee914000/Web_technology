@@ -1,0 +1,69 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body, #app{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+}
+nav{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px 0;
+    background: whitesmoke;
+}
+button{
+    background: deepskyblue;
+    border: 1px solid deepskyblue;
+    border-radius: 8px;
+    color: white;
+    padding: 12px 10px;
+    margin: 0 4px;
+}
+button.selected{
+    background: white;
+    border: 1px solid deepskyblue;
+    color: deepskyblue;
+}
+button:hover{
+    background: white;
+    border: 1px solid deepskyblue;
+    color: deepskyblue;
+    cursor: pointer;
+}
+.box{
+    width: 95%;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    border: 2px solid deepskyblue;
+    margin: 10px 0;
+    padding: 20px;
+    border-radius: 8px;
+}
+.box > p{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.form{
+    width: 40%;
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 10px;
+    padding: 20px;
+    border: 1px solid black;
+    border-radius: 8px;
+}
+.form > input{
+    font-size: 25px;
+    padding: 10px;
+}
+.send{
+    grid-column: 1/ 3;
+}

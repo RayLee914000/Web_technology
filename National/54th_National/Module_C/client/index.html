@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <h1 style="margin-bottom: 50px;font-size: 50px;">線上五子棋</h1>
+    <h2 style="margin-bottom: 40px;font-size: 35px;">玩家暱稱</h2>
+    <input type="text" style="margin-bottom: 40px" v-model="nickname">
+    <button @click="joinGame">Start</button>
+</div>
+<script>
+    const {ref, reactive, onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            const ws = ref(null)
+            let nickname = ref("")
+            const joinGame = () => {
+                if(nickname.value !== ""){
+                    ws.value.send(JSON.stringify({
+                        "action" : "create-player",
+                        "nickname": nickname.value
+                    }))
+                    ws.value.onmessage = (event) => {
+                        let data = JSON.parse(event.data)
+                        if(!data.success) {
+                            alert(data.message)
+                            return false
+                        }
+                        localStorage.setItem("Player", nickname.value)
+                        location.href="mode.html"
+                    }
+                }else alert("請輸入暱稱")
+            }
+            onMounted(() => {
+                ws.value = new WebSocket("ws://127.54.54.54:1022")
+                ws.value.onopen = () => {
+                    console.log("success link")
+                }
+                ws.value.onmessage = (event) => {
+                    console.log(JSON.parse(event.data).data)
+                }
+            })
+            return{nickname, joinGame}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

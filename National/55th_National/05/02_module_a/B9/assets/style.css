@@ -1,0 +1,28 @@
+:root{
+    --size: 50%;
+}
+input, img{
+    position: absolute;
+    height: 431px;
+    width: 647px;
+}
+.a{
+    clip-path: inset(0 calc(1 - var(--size)) 0 0);
+}
+.b{
+    clip-path: inset(0 0 0 var(--size));
+}
+input{
+    -webkit-appearance: none;
+    z-index: 10;
+    background: transparent;
+}
+input::-webkit-slider-thumb{
+    -webkit-appearance: none;
+    background: url("splitter.svg");
+    width: 30px;
+    height: 431px;
+}
+input:hover ~ img{
+    filter: brightness(0.8);
+}

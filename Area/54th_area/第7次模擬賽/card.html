@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <nav>
+        <h1>快樂旅遊網</h1>
+        <a href="index.html">首頁</a>
+        <a href="comment.html">訪客留言</a>
+        <a href="book.html">訪客訂房</a>
+        <a href="order.html">訪客訂餐</a>
+        <a href="transport.html">交通資訊</a>
+        <a href="login.php">網站管理</a>
+    </nav>
+    <div class="title">
+        <h1>進階驗證功能</h1>
+    </div>
+    <div class="box">
+        <div style="width: 90%; display: flex; justify-content: space-around; align-items: center">
+            <div class="card" v-for="i in 8">
+                {{ arr[i-1] }}
+            </div>
+        </div>
+        <div style="width: 90%; display: flex; justify-content: space-around; align-items: center">
+            <div class="card" v-for="i in 8">
+                {{ arr2[i-1] }}
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            let arr = ref(["a",])
+            let arr2 = ref([])
+            let one = ref([null, null])
+            let two = ref([null, null])
+            onMounted(() => {
+                arr.value.
+            })
+            return {arr, arr2, one, two}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+    .card{
+        width: 180px; height: 130px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: cornflowerblue;
+        color: white;
+        border-radius: 8px;
+        font-size: 25px;
+        margin: 10px;
+    }
+</style>

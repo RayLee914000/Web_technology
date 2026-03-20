@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>我的美好地球</title>
+    <style>
+        @media (min-width: 375px){
+            #aim{
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+            #aim > div, #aim > h2{
+                width: 90%;
+            }
+        }
+        @media (min-width: 768px){
+            #aim{
+                flex-direction: row;
+            }
+            #aim > div, #aim > h2{
+                width: 45%;
+            }
+            #weather{
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (min-width: 1024px){
+            #weather{
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        *, #app{
+            margin: 0;
+            padding: 0;
+        }
+        header{
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100px;
+            background: lightgray;
+        }
+        footer{
+            background: lightgray;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .selected{
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 100px;
+        }
+        .selected > a{
+            width: 80px;
+            padding: 10px;
+            border-bottom: 1px solid black;
+            background: lightblue;
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+        }
+        #slogan{
+            display: flex;
+            color: white;
+            justify-content: center;
+            align-items: center;
+            height: 350px;
+            background-image: url("icon/P54003.jpg");
+        }
+        #aim{
+            background: ghostwhite;
+            align-items: center;
+            justify-content: space-around;
+        }
+        #aim > *{
+            margin: 10px;
+            width: 45%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #weather{
+            background: aliceblue;
+            display: grid;
+            /*grid-template-rows: repeat(2, 300px);*/
+        }
+        #about{
+            background: ghostwhite;
+            height: 350px;
+        }
+        .card{
+            background: ghostwhite;
+            height: 400px;
+            border: 1px solid black;
+            border-radius: 8px;
+            margin: 10px;padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: top;
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <header>
+        <h1>Logo</h1>
+        <div style="display: flex; flex-direction: column;">
+            <img src="./icon/select.png" alt="" @click="state=!state">
+            <div class="selected" v-if="state">
+                <a href="#slogan" @click="state=false">形象標語</a>
+                <a href="#aim" @click="state=false">目標願景</a>
+                <a href="#weather" @click="state=false">氣候異象</a>
+                <a href="#about" @click="state=false">關於我們</a>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div id="slogan">
+            <h1>共同創造美好地球</h1>
+        </div>
+        <div id="aim">
+            <div>
+                <img src="icon/P54022.jpg" alt="" style=" max-width: 100%;">
+            </div>
+            <h2>阿里山區的森林樹種相當豐富，包括亞熱帶闊葉林、寒帶針葉林以及丘陵地形的熱帶林皆能在這邊觀賞到。由於高海拔的緣故，氣溫相較於平地更舒適，是夏天不錯的避暑景點，而且阿里山的日出、雲海以及晚霞更是令人屏息的大自然美景，來阿里山玩還可以搭森林小火車，非常充實驚豔!</h2>
+        </div>
+        <div id="weather">
+            <div class="card">
+                <div style="height: 250px; display: flex; align-items: center;justify-content: center">
+                    <img src="icon/P54021.jpg" alt="" style="max-width: 100%; max-height: 100%">
+                </div>
+                <div style="margin: 20px">
+                    <p>阿里山區的森林樹種相當豐富，包括亞熱帶闊葉林、寒帶針葉林以及丘陵地形的熱帶林皆能在這邊觀賞到。由於高海拔的緣故，氣溫相較於平地更舒適，</p>
+                </div>
+            </div>
+            <div class="card">
+                <div style="height: 250px; display: flex; align-items: center;justify-content: center">
+                    <img src="icon/P54021.jpg" alt="" style="max-width: 100%; max-height: 100%">
+                </div>
+                <div style="margin: 20px">
+                    <p>阿里山區的森林樹種相當豐富，包括亞熱帶闊葉林、寒帶針葉林以及丘陵地形的熱帶林皆能在這邊觀賞到。由於高海拔的緣故，氣溫相較於平地更舒適，</p>
+                </div>
+            </div>
+            <div class="card">
+                <div style="height: 250px; display: flex; align-items: center;justify-content: center">
+                    <img src="icon/P54021.jpg" alt="" style="max-width: 100%; max-height: 100%">
+                </div>
+                <div style="margin: 20px">
+                    <p>阿里山區的森林樹種相當豐富，包括亞熱帶闊葉林、寒帶針葉林以及丘陵地形的熱帶林皆能在這邊觀賞到。由於高海拔的緣故，氣溫相較於平地更舒適，</p>
+                </div>
+            </div>
+            <div class="card">
+                <div style="height: 250px; display: flex; align-items: center;justify-content: center">
+                    <img src="icon/P54021.jpg" alt="" style="max-width: 100%; max-height: 100%">
+                </div>
+                <div style="margin: 20px">
+                    <p>阿里山區的森林樹種相當豐富，包括亞熱帶闊葉林、寒帶針葉林以及丘陵地形的熱帶林皆能在這邊觀賞到。由於高海拔的緣故，氣溫相較於平地更舒適，</p>
+                </div>
+            </div>
+            <div class="card">
+                <div style="height: 250px; display: flex; align-items: center;justify-content: center">
+                    <img src="icon/P54021.jpg" alt="" style="max-width: 100%; max-height: 100%">
+                </div>
+                <div style="margin: 20px">
+                    <p>阿里山區的森林樹種相當豐富，包括亞熱帶闊葉林、寒帶針葉林以及丘陵地形的熱帶林皆能在這邊觀賞到。由於高海拔的緣故，氣溫相較於平地更舒適，</p>
+                </div>
+            </div>
+            <div class="card">
+                <div style="height: 250px; display: flex; align-items: center;justify-content: center">
+                    <img src="icon/P54021.jpg" alt="" style="max-width: 100%; max-height: 100%">
+                </div>
+                <div style="margin: 20px">
+                    <p>阿里山區的森林樹種相當豐富，包括亞熱帶闊葉林、寒帶針葉林以及丘陵地形的熱帶林皆能在這邊觀賞到。由於高海拔的緣故，氣溫相較於平地更舒適，</p>
+                </div>
+            </div>
+            <div class="card">
+                <div style="height: 250px; display: flex; align-items: center;justify-content: center">
+                    <img src="icon/P54021.jpg" alt="" style="max-width: 100%; max-height: 100%">
+                </div>
+                <div style="margin: 20px">
+                    <p>阿里山區的森林樹種相當豐富，包括亞熱帶闊葉林、寒帶針葉林以及丘陵地形的熱帶林皆能在這邊觀賞到。由於高海拔的緣故，氣溫相較於平地更舒適，</p>
+                </div>
+            </div>
+            <div class="card">
+                <div style="height: 250px; display: flex; align-items: center;justify-content: center">
+                    <img src="icon/P54021.jpg" alt="" style="max-width: 100%; max-height: 100%">
+                </div>
+                <div style="margin: 20px">
+                    <p>阿里山區的森林樹種相當豐富，包括亞熱帶闊葉林、寒帶針葉林以及丘陵地形的熱帶林皆能在這邊觀賞到。由於高海拔的緣故，氣溫相較於平地更舒適，</p>
+                </div>
+            </div>
+        </div>
+        <div id="about">
+
+        </div>
+    </main>
+    <footer>
+        <h1>Footer</h1>
+    </footer>
+</div>
+<script src="vue.js"></script>
+<script>
+    let {ref} = Vue
+    Vue.createApp({
+        setup(){
+            let state = ref(false)
+            return{state}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

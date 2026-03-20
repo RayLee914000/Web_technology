@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <nav>
+        <h1>快樂旅遊網</h1>
+        <a href="index.html">首頁</a>
+        <a href="comment.html">訪客留言</a>
+        <a href="book.html">訪客訂房</a>
+        <a href="order.html">訪客訂餐</a>
+        <a href="transport.html">交通資訊</a>
+        <a href="admin.php">網站管理</a>
+    </nav>
+    <div class="title">
+        <div :class="(select=='comment')?'btn':'cancel'" @click="select='comment'">留言管理</div>
+        <div :class="(select=='book')?'btn':'cancel'" @click="select='book'">訂房管理</div>
+        <div :class="(select=='order')?'btn':'cancel'" @click="select='order'">訂餐管理</div>
+    </div>
+    <div class="box">
+        <div class="content" v-if="select=='comment'">
+            <p>姓名</p>
+            <p>E-mail</p>
+            <p>電話</p>
+            <p>內容</p>
+            <p></p>
+        </div>
+        <div class="content" v-if="select=='comment'" v-for="item in comments">
+            <p>{{item.name}}</p>
+            <p>{{item.email}}</p>
+            <p>{{item.phone}}</p>
+            <p>{{item.comment}}</p>
+            <p><button class="cancel" @click="del_comment(item.id)">刪除</button></p>
+        </div>
+
+        <div class="content" v-if="select=='order'" style="width: 30%">
+            <p>內容</p>
+            <p>價錢</p>
+        </div>
+        <div class="content" v-if="select=='order'" style="width: 30%" v-for="item in orders">
+            <p>{{item.content}}</p>
+            <p>{{item.pice}}</p>
+        </div>
+        <div class="content" v-if="select=='book'">
+            <p>訂房編號</p>
+            <p>room</p>
+            <p>第一晚</p>
+            <p>最後一晚</p>
+        </div>
+        <div class="content" v-if="select=='book'" v-for="item in books">
+            <p>{{item.room_id}}</p>
+            <p>Room{{item.room}}</p>
+            <p>{{item.first}}</p>
+            <p>{{item.last}}</p>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, reactive, onMounted, computed} = Vue
+    Vue.createApp({
+        setup(){
+            let select = ref("comment")
+
+            let comments = reactive([])
+            let books = reactive([])
+            let orders = reactive([])
+
+            const del_comment = async (id) => {
+                if(confirm("確定刪除嗎")){
+                    let resquest = await fetch(`api.php?comment_delete&id=${id}`)
+                    location.reload()
+                }
+            }
+
+            onMounted(async () => {
+                let resquest = await fetch("api.php?get_comment_all")
+                let json = await resquest.json()
+                json.forEach((e) => {
+                    comments.push(e)
+                })
+                resquest = await fetch("api.php?get_book_all")
+                json = await resquest.json()
+                json.forEach((e) => {
+                    let date = new Date(e.first)
+                    e.first = date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + date.getDay()
+                    date = new Date(e.last)
+                    e.last = date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + date.getDay()
+                    books.push(e)
+                })
+                resquest = await fetch("api.php?get_order_all")
+                json = await resquest.json()
+                json.forEach((e) => {
+                    orders.push(e)
+                })
+            })
+
+            return{select, comments, books, orders, del_comment}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+.content{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 80%;
+    border: 1px solid black;
+    border-radius: 8px;
+    margin: 5px;
+}
+.content > p{
+    width: 150px;
+    text-align: center;
+}
+</style>

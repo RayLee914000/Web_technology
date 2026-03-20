@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../vue3.js"></script>
+</head>
+<body>
+<div id="app">
+    <h1>Contents</h1>
+    <span v-for="(item, idx) in content" :style="{background: color[idx]}">{{item}}</span>
+    <div>
+        <input type="text" v-model="sear">
+        <button @click="search">Search</button>
+    </div>
+</div>
+<script>
+    const {ref, onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            let content = ref("This is a WorldSkills Competition Paper D. In this paper, you are expected to design a poster to welcome visitors to your country");
+            let color = ref([])
+            let sear = ref("")
+            const search = () => {
+                let num = sear.value.length
+                let rgb = `rgb(${Math.floor(Math.random() * 150)+100}, ${Math.floor(Math.random() * 150)+100}, ${Math.floor(Math.random() * 150)+100})`;
+                for(let i = 0; i < content.value.length - 6; i++){
+                    let str = content.value.slice(i, i + num)
+                    if(str == sear.value){
+                        for(let j = 0; j < num; j++) color.value[j + i] = rgb
+                    }
+                }
+            }
+            onMounted(() => {
+                for(let i = 0; i < content.value.length; i++) color.value.push("white")
+            })
+            return{content, color, sear, search}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

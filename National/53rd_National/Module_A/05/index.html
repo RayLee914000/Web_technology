@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="Header">Header</div>
+    <div class="NewA">New A</div>
+    <div class="AdSpace">Ad Space</div>
+    <div class="NewB">New B</div>
+    <div class="NewC">New C</div>
+    <div class="Footer">Footer</div>
+</body>
+</html>
+<style>
+    div{
+        border: 2px solid black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    @media all and (min-width: 1280px) {
+        body{
+            display: grid; height: 800px;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(5, 1fr);
+            grid-gap: 10px;
+        }
+        .Header{
+            grid-column: 1 / 4;
+            grid-row: 1 / 2;
+        }
+        .NewA{
+            grid-column: 1 / 2;
+            grid-row: 2 / 3;
+        }
+        .AdSpace{
+            grid-column: 3 / 4;
+            grid-row: 2 / 5;
+        }
+        .NewB{
+            grid-column: 2 / 3;
+            grid-row: 2 / 3;
+        }
+        .NewC{
+            grid-column: 1 / 3;
+            grid-row: 3 / 5;
+        }
+        .Footer{
+            grid-column: 1 / 4;
+            grid-row: 5 / 6;
+        }
+    }
+    @media all and (max-width: 479px) {
+        div{
+            margin: 10px;
+        }
+        .Header{
+            height: 75px;
+        }
+        .NewA{
+            height: 130px;
+        }
+        .AdSpace{
+            height: 250px;
+        }
+        .NewB{
+            height: 130px;
+        }
+        .NewC{
+            height: 130px;
+        }
+        .Footer{
+            height: 75px;
+        }
+    }
+</style>

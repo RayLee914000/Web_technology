@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .body{
+            width:30%;
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <h1>登入登出紀錄</h1>
+    <div class="btn">
+        <div onclick="location.href='member.html'">返回</div>
+    </div>
+    <div class="body">
+        <table>
+            <tr>
+                <td>使用者編號</td>
+                <td>時間</td>
+                <td>動作</td>
+                <td>成功/失敗</td>
+            </tr>
+            <tr v-for="item in record">
+                <td>{{item[5]}}</td>
+                <td>{{item[2]}}</td>
+                <td>{{item[3]}}</td>
+                <td>{{item[4]}}</td>
+            </tr>
+        </table>
+    </div>
+</div>
+<script>
+    const {reactive,onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            record = reactive([])
+            const get = async () => {
+                let res = await fetch("api.php?record")
+                let data = await res.json()
+                data.forEach((e) => record.push(e))
+            }
+            onMounted(() => {
+                get()
+            })
+            return{record}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

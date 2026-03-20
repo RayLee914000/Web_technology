@@ -1,0 +1,43 @@
+button{
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 20px;
+    border: none;
+    margin: 10px;
+}
+.add{
+    background: #56de9c;
+    border: 2px solid #56de9c;
+}
+.de{
+    color: white;
+    background: #588cdc;
+    border: 2px solid #588cdc;
+}
+.in{
+    color: white;
+    background: #db5758;
+    border: 2px solid #db5758;
+}
+.add:hover, .de:hover, .in:hover{
+    background: white;
+    color: black;
+}
+.content{
+    display: grid;
+    grid-gap: 10px;
+    grid-template-columns: repeat(3, 1fr);
+}
+.timer{
+    margin: 10px;
+    width: 300px;
+    height: 250px;
+    border: 1px solid black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+h2{
+    font-size: 35px;
+}

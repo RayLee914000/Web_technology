@@ -1,0 +1,264 @@
+*{
+    font-family: Calibri;
+    margin: 0;
+    padding: 0;
+}
+h2{
+    letter-spacing: -0.1em;
+}
+body{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+nav{
+    z-index: 100;
+    height: 50px;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+nav > *{
+    width: 25%;
+}
+nav > div{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+nav > h1{
+    text-align: start;
+}
+nav a{
+    text-decoration: none;
+    color: #3437e1;
+}
+.action{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+picture {
+    width: 100%;
+}
+.action > picture > img{
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    object-position: center;
+}
+.action-btn{
+    background: #e2e2e2;
+    position: absolute;
+    padding: 35px 70px;
+    font-size: 25px;
+    border: none;
+    border-radius: 8px;
+}
+.map{
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.map > h2{
+    font-size: 100px;
+    margin: 50px;
+}
+.map > div > div{
+    width: 50%;
+    z-index: 10;
+    padding: 10px;
+}
+.map > div > picture{
+    position: absolute;
+}
+.map > div > picture > img{
+    width: 100%;
+}
+.map .card{
+    height: 200px;
+    background: white;
+
+}
+.card{
+    width: 90%;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+}
+.card > span{
+    text-align: start;
+    width: 100%;
+    margin-bottom: 20px;
+}
+.card > picture > img{
+    width: 100%;
+}
+.point{
+    font-size: 20px;
+    background: #ffc0cb;
+    width: 30px;
+    height: 30px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+}
+.video{
+    width: 100%;
+}
+.video > video{
+    height: 100vh;
+    width: 100%;
+}
+.information_events{
+    width: 50%;
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+}
+.information_events > div{
+    width: 48%;
+}
+.information > h2{
+    font-size: 75px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+.information > p{
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+.information > button{
+    background: #023399;
+    border: none;
+    padding: 20px 50px;
+    border-radius: 8px;
+    color: white;
+    font-size: 20px;
+}
+.events > h2{
+    font-size: 75px;
+    text-align: center;
+    margin-bottom: 50px;
+}
+.events > div{
+    border: 1px solid black;
+    border-radius: 8px;
+    overflow-x: auto;
+    display: flex;
+}
+.events .card{
+    min-width: 50% !important;
+}
+.other{
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.other > h2{
+    font-size: 75px;
+    margin: 50px;
+}
+.other-content{
+    width: 100%;
+}
+.other-content > div{
+    display: flex;
+    align-items: end;
+    justify-content: start;
+}
+.other-content > div > * {
+    border-bottom: 1px solid #d0d0d0;
+    font-size: 20px;
+}
+.other-content  button{
+    background: #f0f0f0;
+    border: none;
+    border-bottom: 1px solid #d0d0d0;
+    padding: 10px 15px;
+}
+.other-content > div > div{
+    flex: 1;
+}
+.other-content > p{
+    font-size: 20px;
+    margin: 30px 25px;
+}
+.selected{
+    border-bottom: 1px solid #0c80fd !important;
+    background: white !important;
+}
+.contact{
+    width:  50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    padding-top: 150px;
+    border: 1px solid gray;
+    margin-top: 100px;
+    position: relative;
+
+}
+.contact > h2{
+    letter-spacing: 0em;
+    padding: 20px 50px;
+    font-size: 75px;
+    position: absolute;
+    top: -75px;
+    border: 1px solid black;
+    background: white;
+}
+.contact > div{
+    width: 90%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 20px;
+}
+.contact > div > div{
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px
+}
+.contact *{
+    font-size: 20px;
+}
+.contact > div > div > input{
+    flex:1;
+    margin-left: 10px;
+}
+footer{
+    margin-top: 50px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #ededed;
+    border-top: 2px solid #cacaca;
+}
+footer > div{
+    width: 45%;
+    padding: 50px 0 30px 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+footer p{
+    color: #7d7d7d;
+    font-size: 20px;
+    margin: 5px;
+}

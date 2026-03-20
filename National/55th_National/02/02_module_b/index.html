@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>02_module_b</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <h1 tabindex="0">WELCOME LYON</h1>
+        <div>
+            <a tabindex="0" href="#">Link</a>
+            <a tabindex="0" href="#">Link</a>
+            <a tabindex="0" href="#">Link</a>
+        </div>
+    </nav>
+    <div class="action">
+        <picture>
+            <source media="(min-width:760px)" srcset="images/cover.jpg">
+            <img src="images/cover-low-res.jpg" alt="">
+        </picture>
+        <button tabindex="0" class="action-btn">Call to Action</button>
+    </div>
+    <br>
+    <div class="map">
+        <h2 tabindex="0">Map Attrations</h2>
+        <div style="width: 100%; display: flex; height: 100%">
+            <picture tabindex="0" >
+                <source media="(min-width:760px)" srcset="images/lyon-map.jpg">
+                <img src="images/lyon-map-low-res.jpg" alt="map">
+            </picture>
+            <div style="display: grid; grid-template-columns: repeat(2,1fr); grid-gap: 10px">
+                <div class="card" tabindex="0">
+                    <picture  tabindex="0">
+                        <source media="(min-width:760px)" srcset="images/attraction-a.jpg">
+                        <img src="images/attraction-a-low-res.jpg" alt="attraction-a">
+                    </picture>
+                    <span tabindex="0">Parc de la Tete d'Or</span>
+                </div>
+                <div class="card" tabindex="0">
+                    <picture  tabindex="0">
+                        <source media="(min-width:760px)" srcset="images/attraction-b.jpg">
+                        <img src="images/attraction-b-low-res.jpg" alt="attraction-b">
+                    </picture>
+                    <span tabindex="0">Street</span>
+                </div>
+                <div class="card" tabindex="0">
+                    <picture tabindex="0">
+                        <source media="(min-width:760px)" srcset="images/attraction-c.jpg">
+                        <img src="images/attraction-c-low-res.jpg" alt="attraction-b">
+                    </picture>
+                    <span tabindex="0">River</span>
+                </div>
+                <div class="card" tabindex="0">
+                    <picture  tabindex="0">
+                        <source media="(min-width:760px)" srcset="images/all-attractions.jpg">
+                        <img src="images/all-attractions-low-res.jpg" alt="all-attraction">
+                    </picture>
+                    <span tabindex="0">All attractions</span>
+                </div>
+            </div>
+            <div style="position: relative">
+                <div class="point" style="top: 30px; right: 10px" tabindex="0">A</div>
+                <div class="point" style="top: 150px; right: 150px" tabindex="0">B</div>
+                <div class="point" style="top: 10px; left: 100px" tabindex="0">C</div>
+            </div>
+        </div>
+    </div>
+    <br>
+    <div class="video">
+        <video  tabindex="0" muted loop preload="auto" src="videos/lyon.mp4"></video>
+<!--        <video ref="videoRef" muted loop preload="auto" src="videos/lyon.mp4"></video>-->
+    </div>
+    <br>
+    <div class="information_events">
+        <div class="information">
+            <h2 tabindex="0">Essential<br>Information</h2>
+            <br>
+            <p tabindex="0">Contact: 04 72 10 30 30</p>
+            <p tabindex="0">Address: Mairie de Lyon, 69205 Lyon cedex 01</p>
+            <button tabindex="0">Read it Loud</button>
+        </div>
+        <div class="events">
+            <h2 tabindex="0">Latest Events</h2>
+            <div>
+                <div class="card" tabindex="0">
+                    <picture  tabindex="0">
+                        <source media="(min-width:760px)" srcset="latest-events-images/worldskills-2024-p.jpg">
+                        <img src="latest-events-images/worldskills-2024-p-low-res.png" alt="worldskill-2024">
+                    </picture>
+                    <span tabindex="0">Lyon accueille la finale mondiale des Worldskills 2024</span>
+                </div>
+                <div class="card" tabindex="0">
+                    <picture  tabindex="0">
+                        <source media="(min-width:760px)" srcset="latest-events-images/fda-p.jpg">
+                        <img src="latest-events-images/fda-p-low-res.jpg" alt="worldskill-2024">
+                    </picture>
+                    <span tabindex="0">Forum des associations 2024</span>
+                </div>
+                <div class="card" tabindex="0">
+                    <picture  tabindex="0">
+                        <source media="(min-width:760px)" srcset="latest-events-images/lyon-kayak-p-0.jpg">
+                        <img src="latest-events-images/lyon-kayak-p-0-low-res.jpg" alt="Lyon Kayak">
+                    </picture>
+                    <span tabindex="0">Lyon Kayak</span>
+                </div>
+                <div class="card" tabindex="0">
+                    <picture  tabindex="0">
+                        <source media="(min-width:760px)" srcset="latest-events-images/semaine-bleue-2024-p.jpg">
+                        <img src="latest-events-images/semaine-bleue-2024-p-low-res.jpg" alt="La semaine bleue 2024">
+                    </picture>
+                    <span tabindex="0">La semaine bleue 2024</span>
+                </div>
+                <div class="card" tabindex="0">
+                    <picture  tabindex="0">
+                        <source media="(min-width:760px)" srcset="latest-events-images/village-des-metiers-p.jpg">
+                        <img src="latest-events-images/village-des-metiers-p-low-res.jpg" alt="Le Village des Métiers">
+                    </picture>
+                    <span tabindex="0">Le Village des Métiers</span>
+                </div>
+                <div class="card" tabindex="0">
+                    <picture  tabindex="0">
+                        <source media="(min-width:760px)" srcset="latest-events-images/journees_portes_ouvertes_entreprises_2023_p.jpg">
+                        <img src="latest-events-images/journees_portes_ouvertes_entreprises_2023_p-low-res.jpg" alt="journees_portes_ouvertes_entreprises_2023">
+                    </picture>
+                    <span tabindex="0">Les Journées Portes Ouvertes des Entreprises</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+    <div class="other">
+        <h2 tabindex="0">Other Information</h2>
+        <div class="other-content" tabindex="0">
+<!--            <div>-->
+<!--                <button class="selected">Tab 1</button>-->
+<!--                <button>Tab 2</button>-->
+<!--                <button>Tab 3</button>-->
+<!--                <div></div>-->
+<!--            </div>-->
+<!--            <p>This is the content for Tab 1.</p>-->
+            <my-tab></my-tab>
+        </div>
+    </div>
+    <br>
+    <div class="contact">
+        <h2 tabindex="0">Contact Us</h2>
+        <div>
+            <div>
+                <p tabindex="0">First name</p>
+                <input type="text" tabindex="0">
+            </div>
+            <div>
+                <p tabindex="0">Last name</p>
+                <input type="text" tabindex="0">
+            </div>
+            <div>
+                <p tabindex="0">Email</p>
+                <input type="text" tabindex="0">
+            </div>
+            <div>
+                <p tabindex="0">Phone</p>
+                <input type="text" tabindex="0">
+            </div>
+        </div>
+    </div>
+    <br>
+    <footer>
+        <div>
+            <p tabindex="0">About Us</p>
+            <p tabindex="0">Getting Here</p>
+            <p tabindex="0">FAQs</p>
+            <p tabindex="0">Places to Stay</p>
+            <p tabindex="0">Things to Do</p>
+            <p tabindex="0">Events Calendar</p>
+            <p tabindex="0">Restaurants</p>
+            <p tabindex="0">Nightlife</p>
+            <p tabindex="0">Shopping</p>
+            <p tabindex="0">Plan Your Trip</p>
+            <p tabindex="0">Contact Us</p>
+            <p tabindex="0">Newsletter <br> Signup</p>
+        </div>
+        <p tabindex="0">&copy 2024. All Rights Reserved.</p>
+    </footer>
+    <script>
+        let index = 0;
+
+        const change = (idx) => {
+            index = idx
+            let doms =document.querySelectorAll(".other-content>div>button")
+            doms.forEach(e => {
+                e.classList.remove("selected")
+            })
+            doms[idx].classList.add("selected")
+            document.getElementById("dom_text").textContent = "This is the content for Tab " + (idx + 1) + "."
+        }
+        const keydown = (e) => {
+            if(e.code == "ArrowLeft")
+                index = (index + 2) % 3;
+            else if(e.code == "ArrowRight")
+                index = (index + 1) % 3;
+            change(index)
+        }
+        class tab extends HTMLElement{
+            constructor() {
+                super();
+                this.innerHTML = `
+                <div class="other-content" onkeydown="keydown(event)">
+                    <div>
+                        <button class="selected" tabindex="0" onclick="change(0)">Tab 1</button>
+                        <button tabindex="0" onclick="change(1)">Tab 2</button>
+                        <button tabindex="0" onclick="change(2)">Tab 3</button>
+                        <div></div>
+                    </div>
+                    <p tabindex="0" id="dom_text">This is the content for Tab 1.</p>
+                </div>
+                `
+            }
+        }
+        customElements.define("my-tab", tab)
+    </script>
+</body>
+</html>

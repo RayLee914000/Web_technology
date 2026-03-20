@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue.global.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <div class="box">
+        <div class="tran" v-if="a >= 0"></div>
+        <div class="fra"></div>
+        <div class="fra"></div>
+        <div class="fra"></div>
+        <div class="fra"></div>
+        <div v-for="item in data">
+            <div class="fra" v-for="i in item" :style="{'--size':i[0]+'px', '--top':i[1]+'px', '--left':i[2]+'px'} "></div>
+        </div>
+    </div>
+    <div>
+        <input type="number" v-model="b">
+        <button @click="draw">Draw</button>
+    </div>
+</div>
+<script>
+    const {ref, computed} = Vue
+    Vue.createApp({
+        setup(){
+            let data = ref([])
+            let a = ref(-1)
+            let b = ref(0)
+            const compute = (data) => {
+                let d = []
+                data.forEach(e => {
+                    let size = e[0] / 2;
+                    d.push([size, e[1] - size, e[2] + size / 2])
+                    d.push([size, e[1] + size, e[2] - size / 2])
+                    d.push([size, e[1] + size, e[2] + size * 1.5])
+                })
+                return  d;
+            }
+            const draw  = () => {
+                a.value = b.value
+                if(a.value <= 0)
+                    return
+                let d = [[[400, 400, 200]]]
+                for (let i = 1; i < a.value; i++){
+                    d.push(compute(d[i - 1]))
+                }
+                data.value = d
+            }
+            return{data, draw, a, b}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="vue.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <img src="media_files/images/logo.svg" alt="Logo" style="height: 8vh;">
+            <div>
+                <a href="#area">分區導覽</a>
+                <a href="#culture">體驗行程</a>
+                <a href="#info">實用資訊</a>
+                <a href="#main_info">重要資訊</a>
+                <a href="#form">聯絡我們</a>
+            </div>
+        </header>
+
+        <div id="main_view">
+            <h1>台灣：小島嶼，大冒險</h1>
+            <h2>從大理石峽谷到霓虹夜晚——探索四大區域，發掘無窮體驗。</h2>
+            <button>探索區域</button>
+        </div>  
+        
+        <div id="area">
+            <h2>分區導覽</h2>
+            <p>點擊地圖上的區域進行探索。</p>
+            <div>
+                <div class="taiwan_map">
+                    <div>   
+                        <div class="north" @click="area='north'"></div>
+                        <div class="central"@click="area='central'"></div>
+                        <div class="south"@click="area='south'"></div>
+                        <div class="east"@click="area='east'"></div>
+                    </div>
+                </div>
+                <div class="area_item">
+                    <div class="card" @click="area='north'" style="border: 2px solid rgb(33, 197, 94);">
+                        <h3>北部 <div class="ball" style="background-color: rgb(33, 197, 94);"></div> </h3>
+                        <p>北部介紹</p>
+                        <div class="introduction_item" v-if="area=='north'">
+                            <div>
+                                <div class="icon_map" style="background-color: rgb(33, 197, 94);"></div>
+                                <p style="font-weight: 500;">北部:</p>
+                                <p>詳細資訊</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" @click="area='central'" style="border: 2px solid rgb(5, 182, 212);">
+                        <h3>中部 <div class="ball" style="background-color: rgb(5, 182, 212);"></div> </h3>
+                        <p>中部介紹</p>
+                        <div class="introduction_item" v-if="area=='central'">
+                            <div>
+                                <div class="icon_map" style="background-color: rgb(5, 182, 212);"></div>
+                                <p style="font-weight: 1000;">中部:</p>
+                                <p>詳細資訊</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" @click="area='south'" style="border:2px solid rgb(249, 115, 21, 0.3);">
+                        <h3>南部 <div class="ball" style="background-color: rgb(249, 115, 21, 0.3)"></div> </h3>
+                        <p>南部介紹</p>
+                        <div class="introduction_item" v-if="area=='south'">
+                            <div>
+                                <div class="icon_map" style="background-color: rgb(249, 115, 21, 0.3);"></div>
+                                <p style="font-weight: 1000;">南部:</p>
+                                <p>詳細資訊</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card"@click="area='east'" style="border: 2px solid rgb(139, 92, 246, 0.3);">
+                        <h3>東部 <div class="ball" style="background-color: rgb(139, 92, 246, 0.3)"></div> </h3>
+                        <p>東部介紹</p>
+                        <div class="introduction_item" v-if="area=='east'">
+                            <div>
+                                <div class="icon_map" style="background-color: rgb(139, 92, 246, 0.3)"></div>
+                                <p style="font-weight: 1000;">東部:</p>
+                                <p>詳細資訊</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="culture">
+            <div class="culture_title">
+                <h2>文化與美食體驗</h2>
+                <div>
+                    <button style="border-radius: 16px 0 0 16px;" v-if="culture != '0'" @click="culture = 0">文化體驗</button>
+                    <button style="border-radius: 16px 0 0 16px;" v-else class="select">文化體驗</button>
+                    <button style="border-radius: 0 16px 16px 0;" v-if="culture != '1'" @click="culture = 1">在地美食</button>
+                    <button style="border-radius: 0 16px 16px 0;" v-else class="select">在地美食</button>
+                </div>
+            </div>
+            <div class="culture_item">
+                <div class="btn" style="left: 10px;" @click="cultureControl('sub')"><</div>
+                <div class="btn" style="right: 10px;" @click="cultureControl('add')">></div>
+                <div class="culture_image">
+                    <picture>
+                        <source :srcset="array[culture][culture_item]['res-image']" media="(max-width:760px)">
+                        <img :src="array[culture][culture_item]['image']" alt="">
+                    </picture>
+                    <p>{{array[culture][culture_item]['content']}}</p>
+                </div>
+                <div class="culture_data">
+                    <h3>{{array[culture][culture_item]['title']}}</h3>
+                    <p>{{array[culture][culture_item]['content']}}</p>
+                    <button>詢問此體驗</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="info">
+            <h2>實用資訊</h2>
+            <p style="margin: 0;">整理行囊——讓旅行變得簡單</p>
+            <div class="info_btn">
+                <button style="border-radius: 24px 0 0 24px;" v-if="info != 'transportation'" @click="info='transportation'">交通</button>
+                <button style="border-radius: 24px 0 0 24px;" class="select" v-else  @click="info='transportation'">交通</button>
+                <button v-if="info != 'sleep'" @click="info='sleep'">住宿</button>
+                <button class="select" v-else  @click="info='sleep'">住宿</button>
+                <button style="border-radius: 0 24px 24px 0;" v-if="info != 'shop'"  @click="info='shop'">購物</button>
+                <button style="border-radius: 0 24px 24px 0;" class="select" v-else  @click="info='shop'">購物</button>
+            </div>
+            <div class="box3" v-if="info=='transportation'">
+                <div class="info_item">
+                    <img src="media_files/icons/icon-pin.svg" alt="">
+                    交通1
+                </div>
+                <div class="info_item">
+                    <img src="media_files/icons/icon-pin.svg" alt="">
+                    交通2
+                </div>
+                <div class="info_item">
+                    <img src="media_files/icons/icon-pin.svg" alt="">
+                    交通3
+                </div>
+            </div>
+            <div class="box3" v-if="info=='sleep'">
+                <div class="info_item">
+                    <img src="media_files/icons/icon-pin.svg" alt="">
+                    住宿1
+                </div>
+                <div class="info_item">
+                    <img src="media_files/icons/icon-pin.svg" alt="">
+                    住宿2
+                </div>
+                <div class="info_item">
+                    <img src="media_files/icons/icon-pin.svg" alt="">
+                    住宿3
+                </div>
+            </div>
+            <div class="box3" v-if="info=='shop'">
+                <div class="info_item">
+                    <img src="media_files/icons/icon-pin.svg" alt="">
+                    購物1
+                </div>
+                <div class="info_item">
+                    <img src="media_files/icons/icon-pin.svg" alt="">
+                    購物2
+                </div>
+                <div class="info_item">
+                    <img src="media_files/icons/icon-pin.svg" alt="">
+                    購物3
+                </div>
+            </div>
+        </div>
+
+        <div id="main_info">
+            <h2>重要資訊</h2>
+            <p style="margin: 0;">台灣之旅的官方支援與關鍵聯絡方式。</p>
+            <div class="box3">
+                <div class="main_item">
+                    <h3><img src="media_files/icons/icon-pin.svg" alt=""> 中華民國交通部觀光署</h3>
+                    <p><img src="media_files/icons/icon-pin.svg" alt=""> +886-2-0000-0000</p>
+                    <p><img src="media_files/icons/icon-pin.svg" alt=""> info@example.com</p>
+                    <p><img src="media_files/icons/icon-pin.svg" alt=""> example.com</p>
+                </div>
+                <div class="main_item">
+                    <h3>官方網站 QR Code</h3>
+                    <div>
+                        <img src="" alt="">
+                        <div>
+                            <p>掃描造訪官方觀光網站。</p>
+                            <p style="margin: 0 20px; color: #10b981;">開啟網站</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="main_item">
+                    <h3>官方網站 QR Code</h3>
+                    <div>
+                        <img src="" alt="">
+                        <div>
+                            <p>掃描造訪官方觀光網站。</p>
+                            <p style="margin: 0 20px; color: #10b981;">開啟網站</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="download">
+                <h3>旅遊手冊下載</h3>
+                <p>包含地圖、行程與台灣旅遊必備資訊的綜合 PDF 手冊。</p>
+                <button @click="download">下載旅遊手冊 (PDF)</button>
+            </div>
+        </div>
+        <div id="form">
+            <h2>旅遊諮詢</h2>
+            <p>獲取專屬於您的台灣冒險規劃建議。</p>
+            <div>
+                <div>
+                    <div class="form_item">
+                        <p>姓名</p>
+                        <input type="text" placeholder="您的全名" v-model="form['name']">
+                    </div>
+                    <div class="form_item">
+                        <p>電子郵件</p>
+                        <input type="text" placeholder="you@example.com" v-model="form['email']">
+                    </div>
+                    <div class="form_item">
+                        <p>國家/地區</p>
+                        <input type="text" placeholder="您來自哪裡？" v-model="form['country']">
+                    </div>
+                    <div class="form_item">
+                        <p>興趣點</p>
+                        <input type="text" placeholder="文化、美食、自然、海灘…" v-model="form['interests']">
+                    </div>
+                    <div class="form_item message">
+                        <p>訊息</p>
+                        <textarea placeholder="告訴我們您的夢想台灣之旅！" v-model="form['message']"></textarea>
+                    </div>
+                </div>
+                <button @click="submit">提交</button>
+            </div>
+        </div>
+        <footer>
+            <div>
+                <img src="media_files/images/logo.svg" alt="" style="height: 50px;">
+                <div>
+                    <!-- <div class="fb"></div> -->
+                    <img src="media_files/icons/icon-facebook.svg" alt="">
+                    <img src="media_files/icons/icon-instagram.svg" alt="">
+                    <img src="media_files/icons/icon-youtube.svg" alt="">
+                </div>
+            </div>
+            <div style="border: 1px solid lightgray;"></div>
+            <div>
+                <p>© 2026 探索台灣 (Taiwan Explorer)</p>
+                <div style="display: flex; align-items: center;">
+                    <span style="margin-right: 10px;">隱私權政策</span>
+                    <span>條款與細則</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script>
+        const {ref} = Vue
+        Vue.createApp({
+            setup(){
+                let area = ref("north") 
+                let info = ref("transportation")
+                let culture = ref(0)
+                let culture_item = ref(0)
+                let array = ref([[
+                    {
+                        "image": "media_files/images/culinary-1.jpg",
+                        "res-image": "media_files/images/culinary-1-low-res.jpg",
+                        "title": "寺廟禮儀巡禮",
+                        "content": "學習上香儀式、抽籤及在地習俗。"
+                    },
+                    {
+                        "image": "media_files/images/culinary-1.jpg",
+                        "res-image": "media_files/images/culinary-1-low-res.jpg",
+                        "title": "原住民工藝",
+                        "content": "與原住民工匠一起製作織品與木雕。"
+                    },
+                    {
+                        "image": "media_files/images/culinary-1.jpg",
+                        "res-image": "media_files/images/culinary-1-low-res.jpg",
+                        "title": "阿里山茶道",
+                        "content": "品嚐高山烏龍茶並學習沖泡技藝。"
+                    }
+                ], [
+                {
+                        "image": "media_files/images/culinary-1.jpg",
+                        "res-image": "media_files/images/culinary-1-low-res.jpg",
+                        "title": "夜市品嚐",
+                        "content": "臭豆腐、珍珠奶茶、蚵仔煎等在地美味。"
+                    },
+                    {
+                        "image": "media_files/images/culinary-1.jpg",
+                        "res-image": "media_files/images/culinary-1-low-res.jpg",
+                        "title": "花蓮產地到餐桌",
+                        "content": "新鮮漁獲、海景與在地食譜。"
+                    },
+                    {
+                        "image": "media_files/images/culinary-1.jpg",
+                        "res-image": "media_files/images/culinary-1-low-res.jpg",
+                        "title": "鳳梨酥手作坊",
+                        "content": "親手製作經典點心帶回家。"
+                    }
+                ]])
+                
+                let form = ref({
+                    "name" : "",
+                    "email":"",
+                    "country":"",
+                    "interests":"",
+                    "message":"",
+                })
+                const download = () => {
+                    let link = document.createElement("a");
+                    link.href = "taiwan-travel-guide.pdf"
+                    link.download = "taiwan-travel-guide.pdf"
+                    document.body.appendChild(link)
+                    link.click()
+                    document.body.removeChild(link)
+                }
+                const cultureControl = (action) => {
+                    
+                    if(action == 'add'){
+                        culture_item.value += 1;
+                    }else{
+                        culture_item.value += 2;
+                    }
+                    culture_item.value %= 3;
+                }
+
+                const submit = () => {
+                    if(form.value.name == "") alert("請輸入您的姓名")
+                    else if(form.value.email == "" || !form.value.email.includes("@") || !form.value.email.includes(".")) alert("請輸入有效的電子郵件")
+                    else if(form.value.message == "") alert("請簡述您的計畫")
+                    let formData = new FormData()
+                    formData.append("data", JSON.stringify(form.value))
+                    fetch("api.php?action=new_submission",{
+                        method: "post",
+                        body: formData
+                    })
+                    form.value = {
+                        "name" : "",
+                        "email":"",
+                        "country":"",
+                        "interests":"",
+                        "message":"",
+                    }
+                }
+
+                return {area, info, download, culture, culture_item, cultureControl, array, form, submit}
+            }
+        }).mount("#app")
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="PHPUnit">
+    <option name="directories">
+      <list>
+        <option value="$PROJECT_DIR$/學弟的/04/tests/Unit" />
+        <option value="$PROJECT_DIR$/學弟的/04/tests/Feature" />
+        <option value="$PROJECT_DIR$/學弟的/03/tests/Unit" />
+        <option value="$PROJECT_DIR$/學弟的/03/tests/Feature" />
+        <option value="$PROJECT_DIR$/module_d/tests/Unit" />
+        <option value="$PROJECT_DIR$/module_d/tests/Feature" />
+        <option value="$PROJECT_DIR$/module_c/tests/Unit" />
+        <option value="$PROJECT_DIR$/module_c/tests/Feature" />
+      </list>
+    </option>
+  </component>
+</project>

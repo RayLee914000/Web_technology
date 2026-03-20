@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue.js"></script>
+    <style>
+        img{
+            width: 400px;
+            border: 1px solid black;
+        }
+        #app > div{
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <div v-for="item,idx in data" @click="go(item)">
+        <a :href="item">{{item}}</a>
+        <img :src="'images/' + img[idx]" alt="">
+    </div>
+</div>
+<script>
+    const {ref} = Vue
+    Vue.createApp({
+        setup(){
+            let data = ["A13","A22","B9","B11","B39","C15"];
+            let img = ["A13.png","A22.png","B9.png","B11.png","B39.png","C15.png"];
+            const go = (idx) => {
+                location.href=idx
+            }
+            return{data, img, go}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

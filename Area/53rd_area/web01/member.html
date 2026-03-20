@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .body{
+            width:50%;
+        }
+        .title{
+            width:90%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .warn{
+            background:white;
+            padding:20px;
+            border:3px solid red;
+            position: absolute;
+            top:30%;
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <div class="warn" v-if="warn==1">
+        <h1>是否要繼續操作？</h1>
+        <div class="btn">
+            <div onclick="location.reload()">Yes</div>
+            <div>否</div>
+        </div>
+    </div>
+    <h1>會員管理</h1>
+    <div class="btn">
+        <h2 v-if="time>=5">剩下：{{time-5}}s</h2>
+        <h2 v-else>剩下：0s</h2>
+        <input type="number" v-model="time_val">
+        <div @click="time_set">重新計時</div>
+        <div onclick="location.href='home.html'">返回</div>
+    </div>
+    <div class="body">
+        <div class="title">
+            <div class="btn">
+                <div onclick="location.href='api.php?upuser'">新增使用者</div>
+                <div onclick="location.href='record.html'">登入登出紀錄</div>
+            </div>
+            <div>
+                <input type="text" placeholder="關鍵字"  v-model="search_val">
+                <select v-model="sort_val">
+                    <option value="0">使用者編號</option>
+                    <option value="1">帳號</option>
+                    <option value="2">姓名</option>
+                </select>
+                <select v-model="sort">
+                    <option value="0">升冪</option>
+                    <option value="1">降冪</option>
+                </select>
+                <button @click="search_act">查尋</button>
+            </div>
+        </div>
+        <table>
+            <tr>
+                <td>使用者編號</td>
+                <td>帳號</td>
+                <td>密碼</td>
+                <td>姓名</td>
+                <td>權限</td>
+                <td>操作</td>
+            </tr>
+            <tr v-for="(item,idx) in user">
+                <td>{{item[5]}}</td>
+                <td>{{item[1]}}</td>
+                <td>{{item[2]}}</td>
+                <td>{{item[3]}}</td>
+                <td v-if="item[4]==1">管理者</td>
+                <td v-else>一般使用者</td>
+                <td>
+                    <div v-if="item[0]!=1">
+                        <button @click="set(item[0])">修改</button>
+                        <button @click="del(item[0],idx)">刪除</button>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+<script>
+    const {ref,reactive,computed,onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            users = reactive([])
+            const getuser = async () => {
+                let res = await fetch("api.php?user")
+                let data = await res.json()
+                data.forEach((e) => {users.push(e)})
+            }
+            const set = (idx) => {
+                location.href=`api.php?upuser&id=${idx}`
+            }
+            const del = (id,idx) => {
+                let t = confirm("確定要刪除嗎？")
+                if(t){
+                    fetch(`api.php?deluser&id=${id}`)
+                    users.splice(idx,1)
+                }
+            }
+            search_val = ref("");search = ref("");sort_val = ref(0);sort = ref(0)
+            const search_act = () => {
+                search.value = search_val.value
+            }
+            const user = computed(() => {
+                let a = users.filter((e) => {
+                    let t = 0
+                    Object.values(e).forEach(ele=>{
+                        if(String(ele).includes(search.value)||search.value=="") t = 1
+                    })
+                    return t == 1
+                })
+                a.sort((a,b) => {
+                    return String(a[sort_val.value]).charCodeAt() - String(b[sort_val.value]).charCodeAt()
+                })
+                if(sort.value==1) a.reverse()
+                return a
+            })
+            time = ref();time_val = ref();warn = ref(0)
+            const time_set = () => {
+                if(time_val.value<=0){
+                    alert("請輸入大於等於0的數字")
+                }else{
+                    warn.value = 0
+                    time.value = parseInt(time_val.value) + 5
+                    localStorage.setItem("time",time_val.value)
+                }
+            }
+            const start = () => {
+                setInterval(() => {
+                    time.value--
+                    if(time.value<=5) warn.value = 1
+                    if(time.value==0)location.href='api.php?logout'
+                },1000)
+            }
+            onMounted(() => {
+                getuser()
+                start()
+                time_val.value = localStorage.getItem("time")
+                time.value = parseInt(time_val.value) + 5
+            })
+            return{user,set,del,search_act,search_val,sort,sort_val,time,time_val,time_set,warn}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

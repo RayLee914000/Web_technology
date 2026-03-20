@@ -1,0 +1,20 @@
+.box{
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    width: 800px;
+    height: 500px;
+    padding: 20px;
+    border: 1px solid black;
+}
+.line{
+    height: var(--height);
+    width: 50px;
+    background: var(--bg);
+    transition: all .3s;
+    transform: scaleY(0);
+    transform-origin: bottom;
+}
+.box:hover > .line{
+    transform: scaleY(1);
+}

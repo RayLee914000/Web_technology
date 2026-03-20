@@ -1,0 +1,92 @@
+*{
+    margin: 0; padding: 0;
+    user-select: none;
+}
+#app, body{
+    width: 100vw; height: 100vh;
+    background: cornflowerblue;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+}
+nav{
+    width: calc(100% - 200px); height: 75px;
+    padding: 0 100px;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+nav > h1{
+    font-size: 30px;
+}
+nav > a{
+    text-decoration: none;
+    color: black;
+}
+.title{
+    width: 1400px; height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+.box{
+    width: 1400px; height: 730px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; justify-content: center;
+    background: white;
+    border-radius: 8px;
+    position: relative;
+}
+.input{
+    width: 50%;
+    position: relative;
+    margin: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.input > input, .input > select, .input > textarea{
+    font-size: 25px; padding: 10px;
+    border: 1px solid cornflowerblue;
+    border-radius: 8px;
+    width: 100%;
+    background: white;
+    outline: none;
+    color: cornflowerblue;
+}
+.input > label{
+    position: absolute;
+    top: -10px; left: 10px;
+    color: cornflowerblue;
+    background: white;
+}
+button{
+    padding: 10px 20px;
+    font-size: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 10px;
+}
+.btn{
+    color: white;
+    background: cornflowerblue;
+    border: 1px solid cornflowerblue;
+}
+.cancel{
+    color: cornflowerblue;
+    background: white;
+    border: 1px solid cornflowerblue;
+}
+.important{
+    color: white;
+    background: blueviolet;
+    border: 1px solid blueviolet;
+}
+.send{
+    position: absolute;
+    bottom: 0; right: 0;
+}

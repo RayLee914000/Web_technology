@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <style>
+        .box{
+            height: 300px;
+            width: 300px;
+            border: 1px solid black;
+            display: flex;
+            align-items: end;
+            justify-content: space-around;
+            padding: 10px;
+        }
+        .box > div{
+            width: 50px;
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: all .3s;
+            height: var(--h);
+            background: var(--bg);
+        }
+        .box:hover > div{
+            transition: all .3s;
+            transform: scaleY(1);
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <div style="--bg: red; --h: 280px; --d: 0s"></div>
+    <div style="--bg: greenyellow; --h: 100px; ;transition-delay: 0.3s"></div>
+    <div style="--bg: blue; --h: 200px; ;transition-delay: 0.5s"></div>
+</div>
+</body>
+</html>

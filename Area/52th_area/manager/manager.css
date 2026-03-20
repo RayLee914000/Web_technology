@@ -1,0 +1,22 @@
+body{
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.box{
+    border:1px solid black;
+    width: 800px;height: 75px;
+    border-radius: 20px;
+    display:flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.box p,a{
+    border:1px solid white;
+    width: 100px;height: 50px;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}

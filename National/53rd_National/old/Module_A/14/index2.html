@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+    <div id="app">
+        <div class="box">
+            <div class="box_item" v-for="i in 15*15" :style="{'--bg': data[i-1]}" @click="data[i-1] = color">
+
+            </div>
+            <div class="box_item" v-for="i in 15*15" @click="data[i-1] = color">
+                <div class="r" v-if="data[i-1]=='red'"></div>
+                <div class="g" v-if="data[i-1]=='green'"></div>
+                <div class="b" v-if="data[i-1]=='blue'"></div>
+                <div class="bl" v-if="data[i-1]=='black'"></div>
+                <div class="w" v-if="data[i-1]=='white'"></div>
+            </div>
+        </div>
+        <div class="color">
+            <div class="color_item" v-for="item in color_array" :style="{'--bg': item}" @click="color = item"></div>
+        </div>
+    </div>
+    <script>
+        const {ref, onMounted} = Vue
+        Vue.createApp({
+            setup(){
+                let color_array = ref(["black", "red", "blue", "green", "white"])
+                let color = ref("black")
+                let data = ref([])
+
+                onMounted(() => {
+                    for (let i = 0; i < 15*15; i++) {
+                        data.value.push("white")
+                    }
+                })
+                return{color_array, color, data}
+            }
+        }).mount("#app")
+    </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #app{
+            min-height: 100vh;
+        }
+        .check{
+            display: flex;
+        }
+        .check>div{
+            width:100px;height:100px;
+            border:1px solid black;
+            margin:5px;
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <div class="body">
+        <h1>第二層驗證</h1>
+        <p>請連成2格水平線或垂直線</p>
+        <div class="check">
+            <div :style="'background:' + color[0]" @click="click(0)"></div>
+            <div :style="'background:' + color[1]" @click="click(1)"></div>
+        </div>
+        <div class="check">
+            <div :style="'background:' + color[2]" @click="click(2)"></div>
+            <div :style="'background:' + color[3]" @click="click(3)"></div>
+        </div>
+        <div class="btn">
+            <div @click="success">確定</div>
+            <div onclick="location.href='api.php?logout'">登出</div>
+        </div>
+    </div>
+</div>
+<script>
+    const {reactive} = Vue
+    Vue.createApp({
+        setup(){
+            color = reactive(["white","white","white","white"])
+            const click = (idx) => {
+                if(color[idx]=="white"){
+                    color[idx] = "sandybrown"
+                }else{
+                    color[idx] = "white"
+                }
+            }
+            const success = () => {
+                let num = 0,length=0
+                for(let i=0;i<=3;i++){
+                    if(color[i]=='white'){
+                        num+=i;length++
+                    }
+                }
+                if(num!=3&&length==2){
+                    if(localStorage.getItem("admin")==1){
+                        localStorage.setItem("state",3)
+                    }else{
+                        localStorage.setItem("state",2)
+                    }
+                    location.href='home.html'
+                }else{
+                    alert("錯誤")
+                }
+            }
+            return{color,click,success}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

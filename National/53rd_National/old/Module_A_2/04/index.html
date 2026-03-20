@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <style>
+        *{
+            transition: .3s;
+        }
+        body,#app,.bg,.img{
+            width: 100vw;height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;padding: 0;
+            overflow: hidden;
+        }
+        .light_bg{ background: #ffda7e }
+        .night_bg{ background: #070817 }
+        .sun_moon{
+            position: absolute;
+            width: 80vw;
+            display: flex;
+            justify-content: space-between;
+            bottom: 10px;
+        }
+        .sun{ transform: rotate(90deg) }
+        .moon{ transform: rotate(-90deg) }
+        .img{
+            background-image: url("images/1.png");
+        }
+        .light_img{filter: contrast(1.8) hue-rotate(198deg)}
+        .night_img{filter: contrast(2) hue-rotate(365deg) brightness(0.5)}
+        button{
+            border: none;
+            width: 150px;height: 75px;
+            font-size: 25px;
+            position: absolute;
+            bottom: 10px;
+        }
+        .day{
+            left: 10px;
+            background: #ffd77f;
+            color: #050443;
+        }
+        .day:hover{
+            background: #050443;
+            color: #ffd77f;
+        }
+        .night:hover{
+            background: #ffd77f;
+            color: #050443;
+        }
+        .night{
+            right:10px;
+            background: #050443;
+            color: #ffd77f;
+        }
+        .cloud{
+            position: absolute;
+            opacity: 0.5;
+        }
+        .big{
+            width: 300px;
+            top: 150px;
+            animation: cloud 15s infinite -3s linear;
+        }
+        .small{
+            top: 30px;
+            width: 100px;
+            animation: cloud 15s infinite linear;
+        }
+        @keyframes cloud {
+            from{left: 2000px;}
+            to  {left:-300px;}
+        }
+    </style>
+    <script src="vue3.js"></script>
+</head>
+<body>
+<div id="app">
+    <img src="images/4.png" class="cloud big" alt="">
+    <img src="images/4.png" class="cloud small" alt="">
+    <div class="bg" :class="(mode)?'light_bg':'night_bg'">
+        <div class="sun_moon" :class="(mode)?'sun':'moon'">
+            <img src="images/3.png" width="300" alt="">
+            <img src="images/3.png" width="300" alt="">
+        </div>
+        <div class="img" :class="(mode)?'light_img':'night_img'"></div>
+    </div>
+    <button class="day" @click="mode=true">Day</button>
+    <button class="night" @click="mode=false">Night</button>
+</div>
+<script>
+    const {ref} = Vue
+    Vue.createApp({
+        setup(){
+            let mode = ref(false)
+            return{mode}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

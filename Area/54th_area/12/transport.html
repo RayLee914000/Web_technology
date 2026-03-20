@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <nav>
+        <h1>快樂旅遊網</h1>
+        <a href="index.html">首頁</a>
+        <a href="comment.html">訪客留言</a>
+        <a href="book.html">訪客訂房</a>
+        <a href="order.html">訪客訂餐</a>
+        <a href="transport.html">交通資訊</a>
+        <a href="login.html">網站管理</a>
+    </nav>
+    <div class="title">
+        <h1>交通資訊</h1>
+    </div>
+    <div class="box">
+        <div style="width: 80%; height: 80%; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;">
+            <img :style="{width: s+'%'}" src="image/map.png" alt="">
+        </div>
+        <div class="send" style="display: flex; align-items: center;">
+            <h2>{{s}}%</h2>
+            <button class="btn" @click="(150>s)?s+=10:true">+</button>
+            <button class="btn" @click="(s!=100)?s-=10:true">-</button>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            let s = ref(100)
+            return{s}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

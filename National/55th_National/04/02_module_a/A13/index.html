@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <style>
+        body, .box{
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100vh;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            filter: contrast(30);
+        }
+        header, footer{
+            width: 90%;
+            height: 10vh;
+            border-radius: 5vh;
+            background: white;
+            position: absolute;
+            filter: blur(10px);
+        }
+        .ball{
+            width: 8vh;
+            height: 8vh;
+            background: white;
+            border-radius: 50%;
+            filter: blur(10px);
+            position: absolute;
+            animation: ani infinite 3s linear;
+        }
+        @keyframes ani {
+            0%{
+                top: 10px;
+            }
+            100%{
+                top: calc(100vh - 10px - 9vh);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <header style="top: 10px"></header>
+    <div class="ball"></div>
+    <footer style="bottom: 10px"></footer>
+</div>
+</body>
+</html>

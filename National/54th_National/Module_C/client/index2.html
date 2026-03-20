@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+</head>
+<body>
+<div id="app">
+    <main class="home" v-if="page=='home'">
+        <h1>線上五子棋</h1>
+        <h2>玩家暱稱</h2>
+        <input type="text" v-model="nickname">
+        <button @click="start">start</button>
+    </main>
+    <main class="select-mode" v-if="page=='select-mode'">
+        <button @click="new_room">新增遊戲室</button>
+        <button @click="join_room">加入遊戲室</button>
+    </main>
+</div>
+<script>
+    const {ref, reactive, onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            const ws = ref()
+            const nickname = ref("")
+            const page = ref("home")
+            const start = () => {
+                if(nickname.value !== ""){
+                    ws.value.send(JSON.stringify({
+                        "action": "create-player",
+                        "nickname": nickname.value
+                    }))
+                    ws.value.onmessage = (event) => {
+                        let data = JSON.parse(event.data)
+                        if(data.success){
+                            page.value = "select-mode"
+                        }else{
+                            alert(data.message)
+                        }
+                    }
+                }
+            }
+            const new_room = () => {
+                let state = prompt("輸入遊戲室名稱：")
+                if(state === null) return
+                if(state === ""){
+                    alert("請輸入遊戲室名稱")
+                }else{
+                    ws.value.send(JSON.stringify({
+                        "action": "create-room",
+                        "name": state
+                    }))
+                    ws.value.onmessage = (event) => {
+                        let data = JSON.parse(event.data)
+                        console.log(data)
+                    }
+                }
+            }
+            const join_room = () => {
+                page.value = "room-list"
+            }
+            onMounted(() => {
+                ws.value = new WebSocket("ws://127.54.54.54:1022")
+                ws.value.onopen = () => {
+                    console.log("success link")
+                }
+            })
+            return{nickname, start, page, new_room, join_room}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

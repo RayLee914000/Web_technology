@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="vue3.js"></script>
+</head>
+<body>
+<div id="app">
+    <nav>
+        <h1>快樂旅遊網</h1>
+        <a href="index.html">首頁</a>
+        <a href="comment.html">訪客留言</a>
+        <a href="book.html">訪客訂房</a>
+        <a href="order.html">訪客訂餐</a>
+        <a href="transport.html">交通資訊</a>
+        <a href="login.php">網站管理</a>
+    </nav>
+    <div class="title">
+        <h1>訪客留言 新增</h1>
+        <div class="btn" onclick="location.href='comment.html'">返回留言列表</div>
+    </div>
+    <div class="box">
+        <div class="input">
+            <input type="text" v-model="name">
+            <label>姓名</label>
+        </div>
+        <div class="input" style="display: flex; align-items: center;justify-content: space-between;">
+            <input type="text" v-model="img" disabled style="width: 78%;">
+            <button onclick="document.getElementById('file').click()" class="btn">選擇圖片</button>
+            <input type="file" id="file" style="display: none;" @input="input">
+            <label>圖片</label>
+        </div>
+        <div class="input">
+            <input type="text" v-model="email">
+            <label>E-mail</label>
+        </div>
+        <div class="input">
+            <input type="text" v-model="phone" placeholder="XX-XXXX-XXXX">
+            <label>電話</label>
+        </div>
+        <div class="input">
+            <textarea style="height: 150px;" v-model="comment"></textarea>
+            <label>內容</label>
+        </div>
+        <div class="input" style="width: 30%;">
+            <input type="text" v-model="serial">
+            <label>留言序號</label>
+        </div>
+        <div class="send">
+            <button class="cancel" @click="reset">重設</button>
+            <button class="important" @click="send">送出</button>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, reactive, onMounted, Computed} = Vue
+    Vue.createApp({
+        setup(){
+            let name = ref("")
+            let email = ref("")
+            let phone = ref("")
+            let comment = ref("")
+            let serial = ref("")
+            let img = ref("")
+            let form = new FormData()
+
+            const reset = () => {
+                form = new FormData()
+                img.value = ""
+                name.value = ""
+                email.value = ""
+                phone.value = ""
+                comment.value = ""
+                serial.value = ""
+            }
+
+            const send = async() => {
+                let phone_check = /^\d{2}-\d{4}-\d{4}$/
+                let serial_check = /^\d{4}$/
+                if(name.value == ""){
+                    alert("姓名不可為空")
+                }else if(email.value == ""){
+                    alert("E-mail不可為空")                    
+                }else if(!email.value.includes("@")||!email.value.includes(".")){
+                    alert("E-mail格式錯誤")
+                }else if(phone.value == ""){
+                    alert("電話不可為空")
+                }else if(!phone_check.test(phone.value)){
+                    alert("電話格式錯誤")
+                }else if(!serial_check.test(serial.value)){
+                    alert("留言序號格是錯誤")
+                }else{
+                    form.append("name", name.value)
+                    form.append("email", email.value)
+                    form.append("phone", phone.value)
+                    form.append("comment", comment.value)
+                    form.append("serial", serial.value)
+                    let resquest = await fetch(`api.php?new_comment`,{
+                        method: "post",
+                        body: form
+                    })
+                    location.href="index.html"
+                }
+            }
+            const input = (e) => {
+                img.value = e.target.files[0].name
+                form.append("file", e.target.files[0])
+            }
+
+            return{name, email, phone, comment, serial, reset, send, img, input}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+
+</style>

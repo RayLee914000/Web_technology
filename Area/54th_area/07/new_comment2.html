@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <nav>
+        <h1>快樂旅遊網</h1>
+        <a href="index.html">首頁</a>
+        <a href="comment.html">訪客留言</a>
+        <a href="book.html">訪客訂房</a>
+        <a href="order.html">訪客訂餐</a>
+        <a href="transport.html">交通資訊</a>
+        <a href="login.php">網站管理</a>
+    </nav>
+    <div class="title">
+        <h1>訪客留言 新增</h1>
+        <button class="btn" onclick="location.href='comment.html'">返回留言列表</button>
+    </div>
+    <div class="box">
+        <div class="input">
+            <input type="text" v-model="data.name">
+            <label>姓名</label>
+        </div>
+        <div class="input">
+            <input type="text" style="width: 80%;" disabled  :value="(data.img!=null)?data.img.name:''">
+            <input type="file" style="display: none;" id="file" @input="input" accept=".jpg,.png">
+            <button class="btn" onclick="document.getElementById('file').click()">選擇圖片</button>
+            <label>圖片</label>
+        </div>
+        <div class="input">
+            <input type="text" v-model="data.email">
+            <label>E-mail</label>
+        </div>
+        <div class="input">
+            <input type="text" v-model="data.phone">
+            <label>電話</label>
+        </div>
+        <div class="input">
+            <textarea style="height: 150px;" v-model="data.content"></textarea>
+            <label>內容</label>
+        </div>
+        <div class="input" style="width: 30%;">
+            <input type="text" v-model="data.serial">
+            <label>留言序號</label>
+        </div>
+        <div class="send">
+            <button class="cancel" @click="cancel">重設</button>
+            <button class="important" @click="send">送出</button>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            let data = ref({
+                "name": null,
+                "img": null,
+                "email": null,
+                "email_state": null,
+                "phone": null,
+                "phone_state": null,
+                "content": null,
+                "serial": null,
+            })
+            
+            let cancel = () => {
+                data.value = {
+                    "img": null,
+                    "name": null,
+                    "email": null,
+                    "email_state": null,
+                    "phone": null,
+                    "phone_state": null,
+                    "content": null,
+                    "serial": null,
+                }
+            }
+            let send = async() => {
+                let phone_check = /[^0-9-]/
+                let serial_check = /^\d{4}$/
+                if(data.value.name == ""){
+                    alert("姓名不可為空")
+                }else if(data.value.email == ""){
+                    alert("E-mail不可為空")
+                }else if(!data.value.email.includes("@")||!data.value.email.includes(".")){
+                    alert("E-mail格式錯誤")
+                }else if(data.value.phone == ""){
+                    alert("電話不可為空")
+                }else if(phone_check.test(data.value.phone)){
+                    alert("電話格式錯誤")
+                }else if(!serial_check.test(data.value.serial)){
+                    alert("留言序號錯誤")
+                }else{
+                    let form = new FormData()
+                    form.append("data", JSON.stringify(data.value))
+                    let resquest = await fetch(`api.php?new_comment2`,{
+                        method: "post",
+                        body: form
+                    })
+                    // location.href=`comment.html`
+                }
+            }
+            let input = (e) => {
+                data.value.img = e.target.files[0]
+            }
+            return{data, cancel, send, input}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+</style>

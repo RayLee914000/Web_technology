@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+</head>
+<body>
+<div id="app">
+    <table border="1">
+        <tr>
+            <td>Question</td>
+            <td>Actual Answer</td>
+            <td>Submitted Answer</td>
+        </tr>
+        <tr v-for="i in 10">
+            <td>{{i}}</td>
+            <td>{{Actual[i-1]}}</td>
+            <td>{{Submitted[i-1]}}</td>
+        </tr>
+    </table>
+    <p>Score:{{num}}/10</p>
+</div>
+<script>
+    const {ref,reactive,onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            let Actual = reactive([])
+            let Submitted = reactive([])
+            let num = ref(0)
+            onMounted(async () => {
+                let request = await fetch("actualAnswers.csv")
+                let data = await request.text()
+                data.split("\n").forEach(e => Actual.push(e.replace("\r","")))
+                request = await fetch("submittedAnswers.csv")
+                data = await request.text()
+                data.split("\n").forEach(e => Submitted.push(e.replace("\r","")))
+                for(let i=0;i<10;i++) if(Actual[i]===Submitted[i]) num.value++;
+            })
+            return{Actual,Submitted,num}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

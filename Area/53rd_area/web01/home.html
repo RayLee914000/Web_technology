@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .title {
+            display: flex;
+            align-items: center;
+        }
+        input[type="number"]{
+            width:50px;
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <h1>咖啡商品展示系統</h1>
+    <div class="btn">
+        <div onclick="location.href='api.php?upstore'" v-if="admin=='1'">上架商品</div>
+        <div onclick="location.href='member.html'" v-if="admin=='1'">會員管理</div>
+        <div onclick="location.href='api.php?logout'">登出</div>
+    </div>
+    <div class="body">
+        <div class="title">
+            <input type="text" placeholder="關鍵字" v-model="search_val">
+            <p>價格：</p>
+            <input type="number" v-model="min_val">~<input type="number" v-model="max_val">
+            <button @click="search_act">查尋</button>
+        </div>
+        <div v-for="s in store">
+            <div v-for="layout in layouts">
+                <div class="box" v-if="s[2]==layout[0][0]">
+                    <button @click="set(s[0])" style="position: absolute;top: 10px;right: 10px;">修改</button>
+                    <div>
+                        <div v-for="item in layout[0]" v-show="layout[0][0]!=item" :class="item">
+                            <p v-if="item=='name'">商品名稱：{{s[1]}}</p>
+                            <p v-if="item=='introduction'">商品簡介：{{s[3]}}</p>
+                            <p v-if="item=='link'">相關連結：{{s[5]}}</p>
+                            <p v-if="item=='money'">費用：{{s[6]}}</p>
+                            <p v-if="item=='date'">發佈日期：{{s[7]}}</p>
+                            <img v-if="item=='img'" :src="'img/'+s[4]" alt="">
+                        </div>
+                    </div>
+                    <div>
+                        <div v-for="item in layout[1]" v-show="layout[0][0]!=item" :class="item">
+                            <p v-if="item=='name'">商品名稱：{{s[1]}}</p>
+                            <p v-if="item=='introduction'">商品簡介：{{s[3]}}</p>
+                            <p v-if="item=='link'">相關連結：{{s[5]}}</p>
+                            <p v-if="item=='money'">費用：{{s[6]}}</p>
+                            <p v-if="item=='date'">發佈日期：{{s[7]}}</p>
+                            <img v-if="item=='img'" :src="'img/'+s[4]" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref,reactive,computed,onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            admin = ref("")
+            stores = reactive([])
+            const getstore = async () => {
+                let res = await fetch("api.php?store")
+                let data = await res.json()
+                data.forEach((e) => stores.push(e))
+            }
+            layouts = reactive([])
+            const getlayouts = async () => {
+                let res = await fetch("api.php?layout")
+                let data = await res.json()
+                data.forEach((e) => {
+                    let a = []
+                    for(let i in e){
+                        if(e[i]=="")break
+                        a.push(e[i])
+                    }
+                    let b = Object.values(e).filter((ele) => {
+                        return !(a.includes(ele))&&ele!=""
+                    })
+                    layouts.push([a,b])
+                })
+            }
+            onMounted(() => {
+                admin.value = localStorage.getItem("admin")
+                getstore()
+                getlayouts()
+            })
+
+            search = ref("");min = ref(0);max = ref(1000000)
+            search_val = ref("");min_val = ref(0);max_val = ref(1000000)
+            const search_act = () => {
+                search.value = search_val.value
+                max.value = max_val.value
+                min.value = min_val.value
+            }
+            const store = computed(() => {
+                return stores.filter((e) => {
+                    let t = 0
+                    Object.values(e).forEach(ele=>{
+                        if(String(ele).includes(search.value)||search.value=="") t = 1
+                    })
+                    return t==1&&e[6]>=min.value&&e[6]<=max.value
+                })
+            })
+            const set = (idx) =>{
+                location.href=`api.php?upstore&id=${idx}`
+            }
+            return{admin,store,layouts,set,search_act,search_val,min_val,max_val}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: Calibri;
+}
+h2{
+    font-weight: bold;
+    font-size: 50px;
+}
+#app, body{
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+}
+nav{
+    width: 50%;
+    padding: 0 25%;
+    background: rgba(255,255,255, 0.8);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 6vh;
+}
+nav a{
+    margin: 0 10px;
+    color: blue;
+    text-decoration: none;
+}
+.action {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+img{
+    width: 100%;
+}
+.action picture{
+    width: 100%;
+}
+.action img{
+    height: 90vh;
+    object-fit: cover;
+    object-position: top;
+}
+.action > button{
+    position: absolute;
+    font-size: 25px;
+    padding: 40px 70px;
+    border-radius: 8px;
+    border: none;
+}
+.map{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 50%;
+    position: relative;
+}
+.map-h2{
+    font-size: 100px;
+    margin: 50px;
+}
+.map picture{
+    width: 100%;
+}
+.map > .box{
+    width: 50%;
+    left: 0;
+    position: absolute;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin: 10px;
+    grid-gap: 10px;
+}
+.map .card{
+    padding: 5px 5px 20px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    background: white;
+    border-radius: 8px;
+}
+.map  a{
+    position: absolute;
+    top: var(--t);
+    right: var(--l);
+    background: #fec1ca;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.video, .video > video{
+    width: 100%;
+}
+.information , .events{
+    width: 50%;
+}
+.information > h2, .events > h2{
+    font-size: 50px;
+    text-align: center;
+    margin: 20px;
+    letter-spacing: -0.09em;
+}
+.information > p {
+    font-size: 18px;
+    margin: 10px 0;
+}
+.information > button{
+    font-size: 18px;
+    background: #023399;
+    padding: 12px 30px;
+    border: none;
+    color: white;
+    border-radius: 8px;
+}
+.events > .box{
+    overflow-x: auto;
+    margin-top: 45px;
+    width: 100%;
+    display: flex;
+    align-items: start;
+    justify-content: start;
+    border: 2px solid #cacaca;
+    padding: 10px;
+    border-radius: 8px;
+}
+.events > .box > .card{
+    margin: 10px;
+    border: 1px solid #cacaca;
+    border-radius: 8px;
+    padding: 5px;
+    width: 50%;
+    min-width: 50%;
+}
+.other{
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+}
+.other > h2{
+    margin: 50px;
+    font-size: 50px;
+    letter-spacing: -0.09em;
+}
+.other > div{
+    width: 100%;
+}
+.other_data > div{
+    display: flex;
+    align-items: end;
+    justify-content: start;
+}
+
+.other_data > div > button{
+    font-size: 20px;
+    background: #f0f0f0;
+    padding: 10px 15px;
+}
+.other_data > div > div{
+    flex: 1;
+}
+.other_data > div > * {
+    border: none;
+    border-bottom: 3px solid #e2e2e2;
+}
+.selected{
+    background: white !important;
+    border-bottom: 3px solid  #037afe !important;
+}
+.other_data > p{
+    font-size: 20px;
+    margin: 35px;
+}
+my-tab{
+    width: 100%;
+}
+.contact{
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 20px 40px 20px;
+    border: 2px solid #e2e2e2;
+    margin-top: 60px;
+    position: relative;
+}
+.contact > h2{
+    position: absolute;
+    font-size: 50px;
+    border: 2px solid #e2e2e2;
+    background: white;
+    padding: 10px 40px;
+    letter-spacing: -0.09em;
+    top: -40px;
+}
+.contact > .box{
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 30px;
+}
+.contact > .box > div{
+    display: flex;
+    align-items: center;
+    justify-content: start;
+}
+.contact p, .contact input{
+    font-size: 20px;
+}
+.contact input{
+    margin-left: 10px;
+    flex: 1;
+}
+footer{
+    margin-top: 50px;
+    padding: 50px 25% 20px 25%;
+    background: #efefef;
+    border-top: 2px solid #e2e2e2;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+footer > .box{
+    width: 90%;
+    grid-gap: 15px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+footer > .box > a{
+    color: #757575;
+    text-decoration: none;
+}
+footer > p{
+    color: #757575;
+    margin-top: 20px;
+}

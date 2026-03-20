@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            color: #343434;
+        }
+
+
+        html, body {
+            height: 100%;
+        }
+
+        #app {
+            display: flex;
+            justify-content: center;
+            padding-top: 60px;
+        }
+
+        #input-control {
+            margin-bottom: 40px;
+        }
+
+        #color-input {
+            outline: none;
+            width: 280px;
+            font-size: 18px;
+            padding: 8px 10px;
+        }
+
+        #main-title {
+            margin-bottom: 20px;
+        }
+
+        #sub-title {
+            margin-bottom: 10px;
+        }
+
+
+        #result-control {
+            width: 360px;
+        }
+
+    </style>
+    <script src="vue3.js"></script>
+</head>
+<body>
+
+<div id="app">
+    <div>
+        <div id="input-control">
+            <h1 id="main-title">Input your color</h1>
+            <input id="color-input" type="text" @input="input" v-model="data">
+        </div>
+
+        <div id="result-control">
+            <h2 id="sub-title">Result</h2>
+            <div class="success-result" v-if="state">
+                <div>The color format is : <span class="color-type">{{color.mode}} </span></div>
+                <div>HEX value : <span class="hex-color-value">{ Value sample : {{color.hex}} }</span></div>
+                <div>RGB value : <span class="rgb-color-value">{ Value sample : {{color.rgb}} }</span></div>
+            </div>
+            <div class="error-result" v-else>
+                Error
+            </div>
+        </div>
+
+    </div>
+</div>
+<script>
+    const {ref} = Vue
+    Vue.createApp({
+        setup(){
+            let data = ref("")
+            let state = ref(false)
+            let color = ref({
+                mode: '',
+                rgb: '',
+                hex: '',
+            })
+            const input = () => {
+                state.value = false
+                let d = data.value
+                let rgb_rule = /^rgb\(\d{1,3},\d{1,3},\d{1,3}\)$/
+                let hex_rule_6 = /^(#[a-fA-F1-9]{6})$/
+                let hex_rule_3 = /^(#[a-fA-F1-9]{3})$/
+                if(rgb_rule.test(d)){
+                    state.value = true
+                    color.value.mode = "RGB"
+                    d = d.replace(" ","")
+                    color.value.rgb = d
+                    let val = d.replace("rgb(","").replace(")","").split(",")
+                    if(val[0]>255||val[1]>255||val[2]>255) state.value = false
+                    color.value.hex = `#${val[0].toString(16).padStart(2,"0")}${val[1].toString(16).padStart(2,"0")}${val[2].toString(16).padStart(2,"0")}`
+                }else if(hex_rule_6.test(d)){
+                    console.log("asdf")
+                    state.value = true
+                    color.value.mode = "HEX"
+                    d = d.replace(" ","")
+                    color.value.hex = d
+                    let val = d.replace("#","").split("")
+                    color.value.rgb = hex_fun(val[0]+val[1],val[2]+val[3],val[4]+val[5])
+                } else if(hex_rule_3.test(d)){
+                    state.value = true
+                    color.value.mode = "HEX"
+                    d = d.replace(" ","")
+                    let val = d.replace("#","").split("")
+                    color.value.hex = `#${val[0]+val[0]+val[1]+val[1]+val[2]+val[2]}`
+                    color.value.rgb = hex_fun(val[0]+val[0],val[1]+val[1],val[2]+val[2])
+                }
+            }
+            const hex_fun = (r,g,b) => {
+                return `rgb(${parseInt(r,16)},${parseInt(g,16)},${parseInt(b,16)})`
+            }
+            return{data,state,color,input}
+        }
+    }).mount("#app")
+</script>
+
+<!--<script src="main.js"></script>-->
+</body>
+</html>

@@ -1,0 +1,56 @@
+:root{
+    --size: 50%;
+}
+img{
+    position: absolute;
+    height: 431px;
+}
+input{
+    -webkit-appearance: none;
+    background: transparent;
+    position: absolute;
+    width: 647.125px;
+    height: 431px;
+    z-index: 10;
+}
+input::-webkit-slider-thumb{
+    -webkit-appearance: none;
+    background: url("splitter.svg");
+    width: 30px;
+    height: 431px;
+}
+.a{
+    clip-path: inset(0 calc(1 - var(--size)) 0 0);
+}
+.b{
+    clip-path: inset(0 0 0 var(--size));
+}
+body > div {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 647.125px;
+    height: 431px;
+}
+body > div:hover::before{
+    content: "Before";
+    background: rgb(0,0,0,0.3);
+    padding: 4px;
+    color: white;
+    position: absolute;
+    z-index: 10;
+    top: calc(50% - 14);
+    left: 0;
+}
+body > div:hover::after{
+    content: "After";
+    background: rgb(0,0,0,0.3);
+    padding: 4px;
+    color: white;
+    position: absolute;
+    z-index: 10;
+    top: calc(50% - 14);
+    right: 0;
+}

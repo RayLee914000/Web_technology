@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <nav>
+        <h1>快樂旅遊網</h1>
+        <a href="index.html">首頁</a>
+        <a href="comment.html">訪客留言</a>
+        <a href="book.html">訪客訂房</a>
+        <a href="order.html">訪客訂餐</a>
+        <a href="transport.html">交通資訊</a>
+        <a href="login.html">網站管理</a>
+    </nav>
+    <div class="title">
+        <h1>進階驗證</h1>
+    </div>
+    <div class="box">
+        <div v-for="i in 2" style="width: 80%;display: flex; justify-content: space-around">
+            <div class="card" v-for="j in 4" @click="select((i-1)*4+j-1)">
+                <p v-if="state[(i-1)*4+j-1]||chk.includes((i-1)*4+j-1)">{{card[(i-1)*4+j-1]}}</p>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            let card = ref([])
+            let chk = ref([])
+            let state = ref([false,false,false,false,false,false,false,false])
+            const select = (idx) => {
+                chk.value.push(idx)
+                if(chk.value.length == 2){
+                    setTimeout(() => {
+                        if(card.value[chk.value[0]] == card.value[chk.value[1]]){
+                            state.value[chk.value[0]] = true
+                            state.value[chk.value[1]] = true
+                        }
+                        chk.value = []
+                        if(!state.value.includes(false)){
+                            alert("驗證成功")
+                            localStorage.setItem("login", true)
+                            location.href='admin.html'
+                        }
+                        console.log(chk.value)
+                    }, 150)
+                }
+            }
+            onMounted(async() => {
+                let resquest = await fetch(`api.php?verify`)
+                card.value = await resquest.json()
+            })
+            return{card, chk, state, select}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+    .card{
+        width: 180px; height: 130px;
+        background: cornflowerblue;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 30px;
+        margin: 10px;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+</style>

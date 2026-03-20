@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <nav>
+        <h1>快樂旅遊網</h1>
+        <a href="index.html">首頁</a>
+        <a href="comment.html">訪客留言</a>
+        <a href="book.html">訪客訂房</a>
+        <a href="order.html">訪客訂餐</a>
+        <a href="transport.html">交通資訊</a>
+        <a href="login.html">網站管理</a>
+    </nav>
+    <div class="title">
+        <h1>訪客訂房列表</h1>
+        <button class="important" onclick="location.href='new_comment.html'">新增留言</button>
+    </div>
+    <div class="box">
+        <div style="width: 95%; display: flex; justify-content: space-around; align-items: center;">
+            <div class="input" style="width: 60%;">
+                <input type="text" v-model="search">
+                <label>搜尋</label>
+            </div>
+            <div class="input" style="width: 20%;">
+                <select v-model="orderby">
+                    <option value="name">姓名</option>
+                    <option value="email">E-mail</option>
+                    <option value="phone">連絡電話</option>
+                    <option value="content">留言內容</option>
+                    <option value="create_time">發表時間</option>
+                </select>
+            </div>
+            <div class="input" style="width: 20%;">
+                <select v-model="sort">
+                    <option value="ASC">升冪</option>
+                    <option value="DESC">降冪</option>
+                </select>
+            </div>
+        </div>
+        <div style="width: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; overflow-y: auto;">
+            <div style="width: 95%;" v-for="(item, idx) in data">
+                <div class="comment">
+                    <div class="name">{{item.name}}</div>
+                    <div class="content">{{item.content}}</div>
+                    <div class="time">
+                        <p>{{item.create_time}}</p>
+                    </div>
+                    <div class="data">
+                        {{item.email}}
+                        {{item.phone}}
+                    </div>
+                    <div class="img">{{item.img}}</div>
+                    <div class="set">{{item.serial}}</div>
+                    <div class="reply">{{item.reply}}</div>
+                </div>
+                <div class="del_comment">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, computed, watch, onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            let comment = ref([])
+            let serial = ref([])
+            let search = ref("")
+            let orderby = ref("create_time")
+            let sort = ref("DESC")
+            watch(orderby, () => getData())
+            watch(sort, () => getData())
+            const set = (id) => {
+                location.href=`set_comment.php?id=${id}`
+            }
+            const del = async(id) => {
+                if(confirm("確定要刪除嗎？")){
+                    let resquest = await fetch(`api.php?del_comment&id=${id}`)
+                    location.reload()
+                }
+            }
+            const data = computed(() => {
+                let d = []
+                comment.value.forEach(e => {
+                    if(e.eamil_state != 1) e.email = null
+                    if(e.phone_state != 1) e.phone = null
+                    if(e.delete_time != null){
+                        e.eamil = null
+                        e.phone = null
+                        e.content = null
+                    }
+                    if(e.name.includes(search.value)||e.email.includes(search.value)||e.phone.includes(search.value)||e.content.includes(search.value)||search.value=="") d.push(e)
+                })
+                console.log(d, "asd");
+                return d
+            })
+            const getData = async() => {
+                let resquest = await fetch(`api.php?all_comment&orderby=${orderby.value}&sort=${sort.value}`)
+                comment.value = await resquest.json()
+                serial.value.length = comment.value.length
+            }
+            onMounted(() => {
+                getData()
+            })
+            return{comment, serial, orderby, sort, search, set, del, data}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+    .box{
+        justify-content: start;
+    }
+    .comment{
+        width: 100%; height: 240px;
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: repeat(6, 40px);
+        margin: 10px;
+    }
+    .comment > div{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid cornflowerblue;
+        border-radius: 8px;
+    }
+    .name{
+        grid-column: 1 / 4;
+        grid-row: 1 / 4;
+    }
+    .content{
+        grid-column: 4 / 9;
+        grid-row: 1 / 4;
+    }
+    .img{
+        grid-column: 9 / 11;
+        grid-row: 1 / 4;
+    }
+    .set{
+        flex-direction: column;
+        justify-content: center !important;
+        grid-column:  11 / 13;
+        grid-row: 1 / 6;
+    }
+    .time{
+        grid-column: 1 / 11;
+        grid-row: 4 / 5;
+    }
+    .data{
+        grid-column: 1 / 11;
+        grid-row: 5 / 6;
+    }
+    .reply{
+        grid-column: 1 / 13;
+        grid-row: 6 / 7;
+    }
+</style>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <nav>
+        <h1>快樂旅遊網</h1>
+        <a href="index.html">首頁</a>
+        <a href="comment.html">訪客留言</a>
+        <a href="book.html">訪客訂房</a>
+        <a href="order.html">訪客訂餐</a>
+        <a href="transport.html">交通資訊</a>
+        <a href="admin.php">網站管理</a>
+    </nav>
+    <div class="title">
+        <h1>訪客訂餐</h1>
+    </div>
+    <div class="box">
+        <fieldset style="width: 300px">
+            <legend>主食</legend>
+            <div style="display: flex; align-items: center; width: 100%;justify-content: space-between">
+                <p>義大利麵</p>
+                <p>120</p>
+                <input type="number" v-model="main[0]">
+            </div>
+            <div style="display: flex; align-items: center; width: 100%;justify-content: space-between">
+                <p>義大利麵</p>
+                <p>100</p>
+                <input type="number" v-model="main[1]">
+            </div>
+        </fieldset>
+        <fieldset style="width: 300px">
+            <legend>飲料</legend>
+            <div style="display: flex; align-items: center; width: 100%;justify-content: space-between">
+                <p>柳橙汁</p>
+                <p>25</p>
+                <input type="number" v-model="juice[0]" min="0">
+            </div>
+            <div style="display: flex; align-items: center; width: 100%;justify-content: space-between">
+                <p>可樂</p>
+                <p>30</p>
+                <input type="number" v-model="juice[1]" min="0">
+            </div>
+        </fieldset>
+        <p>總價：{{sum}}元</p>
+        <div class="send">
+            <button class="cancel" @click="reset">重設</button>
+            <button class="btn" @click="send">送出</button>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, reactive, onMounted, computed} = Vue
+    Vue.createApp({
+        setup(){
+            let main = ref([0,0])
+            let juice = ref([0,0])
+
+            let mainname = reactive(["義大利麵","焗飯"])
+            let juicename = reactive(["柳橙汁","可樂"])
+
+            let mainpice = reactive([120,100])
+            let juicepice = reactive([25,30])
+
+            const sum = computed(() => {
+                return main.value[0] * mainpice[0] + main.value[1] * mainpice[1] + juice.value[0] * juicepice[0] + juice.value[1] * juicepice[1]
+            })
+
+            const reset = () => {
+                main.value = [0,0]
+                juice.value = [0,0]
+            }
+            const send = async () => {
+                let content = ""
+                for(let i = 0; i <2;i++){
+                    if(main.value[i] != 0){
+                        content += mainname[i] + "*" + main.value[i] +" "
+                    }
+                }
+                for(let i = 0; i <2;i++){
+                    if(juice.value[i] != 0){
+                        content += juicename[i] + "*" + juice.value[i] +" "
+                    }
+                }
+                let s = main.value[0] * mainpice[0] + main.value[1] * mainpice[1] + juice.value[0] * juicepice[0] + juice.value[1] * juicepice[1]
+                if(confirm(`請確認：${content}，總價為：${s}`)){
+                    let form = new FormData()
+                    form.append("content", content.toString())
+                    form.append("pice",s)
+                    let resquest = await fetch("api.php?new_order",{
+                        method:"post",
+                        body:form
+                    })
+                    location.href="index.html"
+                }
+            }
+
+            return{main, juice, sum, reset, send}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+    p{
+        width: 100px;
+        text-align: center;
+    }
+</style>

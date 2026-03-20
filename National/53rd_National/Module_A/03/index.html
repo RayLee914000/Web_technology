@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Todo List</h1>
+    <label class="item" for="item1">
+        <input type="checkbox" id="item1">
+        <span class="check">√</span>
+        <span class="text">Item1</span>
+    </label>
+    <label class="item" for="item2">
+        <input type="checkbox" id="item2">
+        <span class="check">√</span>
+        <span class="text">Item2</span>
+    </label>
+    <label class="item" for="item3">
+        <input type="checkbox" id="item3">
+        <span class="check">√</span>
+        <span class="text">Item3</span>
+    </label>
+    <label class="item" for="item4">
+        <input type="checkbox" id="item4">
+        <span class="check">√</span>
+        <span class="text">Item4</span>
+    </label>
+</body>
+</html>
+<style>
+    *{
+        user-select: none;
+    }
+    body{
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+    }
+    .item{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .check{
+        display: none;
+    }
+    .text{
+        max-width: max-content;
+        position: relative;
+    }
+    .text::before{
+        content: " ";
+        display: flex;
+        height: 1px; background: black;
+        width: 0%;
+        position: absolute;
+        top: 50%;
+        transition: .3s;
+        transform-origin: left;
+    }
+    input:checked{
+        display: none;
+    }
+    input:checked~.check{
+        display: block;
+    }
+    input:checked~.text{
+        color: gray;
+        font-style: italic;
+    }
+    input:checked~.text::before{
+        width: 100%;
+    }
+</style>

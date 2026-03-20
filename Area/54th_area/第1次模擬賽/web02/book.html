@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="vue3.js"></script>
+</head>
+<body>
+<div id="app">
+    <nav>
+        <div onclick="location.href='index.html'">首頁</div>
+        <div onclick="location.href='comment.html'">訪客留言</div>
+        <div onclick="location.href='book.html'">訪客訂房</div>
+        <div onclick="location.href='order.html'">訪客訂餐</div>
+        <div onclick="location.href='transport.html'">交通資訊</div>
+        <div onclick="location.href='admin.php'">網站管理</div>
+    </nav>
+    <div class="title">
+        <h1>訪客訂房</h1>
+    </div>
+    <div class="box">
+        <div style="width: 45%">
+            <div class="month">
+                <p @click="month_set(-1)">前一個月<<</p>
+                <p>{{year}}年 {{month}}月</p>
+                <p @click="month_set(1)">>>下一個月</p>
+            </div>
+            <table border="1">
+                <tr class="table_title">
+                    <td>日</td>
+                    <td>一</td>
+                    <td>二</td>
+                    <td>三</td>
+                    <td>四</td>
+                    <td>五</td>
+                    <td>六</td>
+                </tr>
+
+                <tr v-for="(item, idx) in DayForMonth">
+                    <td v-for="i in 7" :class="(item[i-1][2])?'select':'option'" @click="select(idx, i - 1)">
+                        <p>{{item[i-1][0]}}</p>
+                        <p v-if="item[i-1][0] !=undefined">5000$/{{item[i-1][1]}}間</p>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div style="width: 45%">
+            <div class="input">
+                <select v-model="room_sum">
+                    <option v-for="i in 1" :value="i">{{i}}間</option>
+                </select>
+                <label>訂房間數</label>
+            </div>
+            <div class="input">
+                <input type="text" v-if="day_num==null">
+                <input type="text" :value="day_num + '天'" v-else>
+                <label>入住天數</label>
+            </div>
+            <div style="width: 100%;display: flex; align-items: center;justify-content: space-between">
+                <div class="input" style="width: 40%;">
+                    <input type="text" v-model="firstday">
+                    <label>入住日期</label>
+                </div>
+                <p style="background: cornflowerblue;color: white; border-radius: 8px;padding: 5px;position: relative; left: 15px">到</p>
+                <div class="input" style="width: 40%;">
+                    <input type="text" v-model="lastday">
+                    <label>退房前日</label>
+                </div>
+            </div>
+            <div class="input">
+                <input type="text" v-if="room==null">
+                <input type="text" :value="'Room0' + (room + 1)" v-else>
+                <label>房號</label>
+            </div>
+            <div style="display: flex; align-items: center;justify-content: space-around">
+                <div class="btn" @click="auto_select_room">自動產生房號</div>
+                <div class="btn" @click="select_room">選擇房號</div>
+            </div>
+
+        </div>
+        <div class="send">
+            <div class="cancel" @click="cancel">取消</div>
+            <div class="btn" @click="check">確定訂房</div>
+        </div>
+    </div>
+
+    <div class="select_room" v-if="select_room_state">
+        <div class="box">
+            <div style="display: flex">
+                <div class="room" v-for="i in 4">
+                    <p>Room0{{i}}</p>
+                    <p>{{(AllRoom[i - 1])?'空房':'已訂'}}</p>
+                </div>
+            </div>
+            <div style="display: flex">
+                <div class="room" v-for="i in 4">
+                    <p>Room0{{4+i}}</p>
+                    <p>{{(AllRoom[3+i])?'空房':'已訂'}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="send_check" v-if="send_check">
+        <h1 style="color: white">訪客訂房 已選擇的訂房資訊在確認</h1>
+        <div class="box" style="flex-direction: column">
+            <div class="input">
+                <input type="text" :value="room_sum+'間'">
+                <label>訂房數量</label>
+            </div>
+            <div class="input">
+                <input type="text" :value="'Room0' + room">
+                <label>房號</label>
+            </div>
+            <div class="input">
+                <input type="text" :value="day_num+'天'">
+                <label>入住天數</label>
+            </div>
+            <div style="width: 80%;display: flex; align-items: center;justify-content: space-between">
+                <div class="input" style="width: 40%;">
+                    <input type="text" v-model="firstday">
+                    <label>入住日期</label>
+                </div>
+                <p style="background: cornflowerblue;color: white; border-radius: 8px;padding: 5px;position: relative; left: 15px">到</p>
+                <div class="input" style="width: 40%;">
+                    <input type="text" v-model="lastday">
+                    <label>退房前日</label>
+                </div>
+            </div>
+            <div class="input">
+                <input type="text" :value="'$' + money + '元'">
+                <label>總金額</label>
+            </div>
+            <div class="input">
+                <input type="text" :value="'$' + (money * 0.3) + '元(總金額之30%)'">
+                <label>需付討金</label>
+            </div>
+            <div class="send">
+                <button class="cancel" @click="send_check=false">取消</button>
+                <button class="btn" @click="send">確定訂房</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, reactive, onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            let year = ref(2024)
+            let month = ref(3)
+            let DayForMonth = ref([])
+            let select_room_state = ref(false)
+
+            let room_sum = ref(1)
+            let day_num = ref(null)
+            let firstday = ref("")
+            let first = ref(null)
+            let lastday = ref("")
+            let last = ref(null)
+            let room = ref(null)
+            let money = ref(0)
+            let AllRoom = reactive([true,true,true,true,true,true,true,true])
+            let send_check = ref(false)
+
+            const month_set = (idx) =>{
+                month.value += idx
+                if(month.value == 13){
+                    year.value++
+                    month.value = 1
+                }
+                if(month.value == 0){
+                    year.value--
+                    month.value = 12
+                }
+                get_all_day()
+            }
+
+            const select = (idx, i) => {
+                if(DayForMonth.value[idx][i][0] == undefined) return
+                let Week = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"]
+
+                if(last.value == first.value && first.value != null){
+                    let d = new Date(year.value, month.value - 1, DayForMonth.value[idx][i][0])
+                    if(d.getTime() <= first.value) return
+                    lastday.value = year.value + "-"+month.value+"-"+d.getDate()+Week[d.getDay()]
+                    last.value = d.getTime()
+                } else if(first.value == null) {
+                    let d = new Date(year.value, month.value - 1, DayForMonth.value[idx][i][0])
+                    firstday.value = year.value + "-" + month.value + "-" + d.getDate() + Week[d.getDay()]
+                    lastday.value = year.value + "-"+month.value+"-"+d.getDate()+Week[d.getDay()]
+                    first.value = d.getTime()
+                    last.value = d.getTime()
+                }else{
+                    return
+                }
+                day_num.value = (last.value - first.value) / 86400000 + 1
+                money.value = day_num.value * 5000
+                get_all_day()
+            }
+
+            const select_room = async() => {
+                if(first.value == null){
+                    alert("請先選擇入住日期")
+                    return
+                }
+                AllRoom = [true,true,true,true,true,true,true,true]
+                for(let i = first.value; i <= last.value; i+=86400000){
+                    console.log(i)
+                    let resquest = await fetch(`api.php?get_day_book&time=${i}`)
+                    let json = await resquest.json()
+                    json.forEach(e => {
+                        AllRoom[e.room] = false
+                    })
+                }
+                select_room_state.value = true
+            }
+
+            const auto_select_room = async() => {
+                if(first.value == null){
+                    alert("請先選擇入住日期")
+                    return
+                }
+                AllRoom = [true,true,true,true,true,true,true,true]
+                for(let i = first.value; i <= last.value; i+=86400000){
+                    console.log(i)
+                    let resquest = await fetch(`api.php?get_day_book&time=${i}`)
+                    let json = await resquest.json()
+                    json.forEach(e => {
+                        AllRoom[e.room] = false
+                    })
+                }
+                if(AllRoom.includes(true)){
+                    let r = Math.floor(Math.random() * 8)
+                    while(!AllRoom[r]) r = Math.floor(Math.random() * 8)
+                    room.value = r
+                }else{
+                    alert("沒有符合的房間")
+                }
+            }
+
+            const cancel = () => {
+                room_sum.value = 1
+                day_num.value = null
+                firstday.value = ""
+                first.value = null
+                lastday.value = ""
+                last.value = null
+                room.value = null
+                get_all_day()
+            }
+
+            const check = () => {
+                if(first.value==null || room.value==null)
+                    alert("請輸入完整內容")
+                else
+                    send_check.value = true
+            }
+
+            const send = () => {
+                localStorage.setItem("room", room.value)
+                localStorage.setItem("first", first.value)
+                localStorage.setItem("last", last.value)
+                location.href="data.html"
+            }
+
+
+            const get_all_day = async() => {
+                DayForMonth.value = []
+                DayForMonth.value.push(["","","","","","",""])
+                let idx = 0;
+                let d = new Date(year.value, month.value, 0).getDate()
+                for(let i = 1; i <= d; i++){
+                    let date = new Date(year.value, month.value - 1, i)
+                    let resquest = await fetch(`api.php?get_day_book&time=${date.getTime()}`)
+                    let json = await resquest.json()
+                    DayForMonth.value[idx][date.getDay()] = [i, 8-json.length, (date.getTime() >= first.value && date.getTime() <= last.value )]
+                    if(date.getDay()==6){
+                        idx++;
+                        DayForMonth.value.push(["","","","","","",""])
+                    }
+                }
+            }
+            onMounted(() => {
+                get_all_day()
+            })
+            return{year, month, DayForMonth, month_set, room_sum, day_num, firstday, lastday, room,
+                select, auto_select_room, cancel, send, send_check, check, money,select_room_state,AllRoom,select_room}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+    .box{
+        flex-direction: row;
+    }
+    table{
+        width: 100%;
+        border: 1px solid cornflowerblue;
+    }
+    .table_title > td{
+        height: 50px;
+    }
+    td{
+        height: 75px;
+        text-align: center;
+    }
+    .month{
+        background: cornflowerblue;
+        padding: 5px 0;
+        color: white;
+        border-radius: 8px;
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-around;
+    }
+    .month>p{
+        padding: 0; margin: 0;
+    }
+    .select{
+        background: yellow;
+    }
+    .option{
+        background: white;
+    }
+    .send_check{
+        position: absolute;
+        top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        background: rgb(0,0,0,0.5);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .select_room{
+        position: absolute;
+        top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        background: rgb(0,0,0,0.5);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .room{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid cornflowerblue;
+        width: 150px; height: 75px;
+    }
+
+</style>

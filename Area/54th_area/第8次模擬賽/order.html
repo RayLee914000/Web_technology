@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <nav>
+        <h1>快樂旅遊網</h1>
+        <a href="index.html">首頁</a>
+        <a href="comment.html">訪客留言</a>
+        <a href="book.html">訪客訂房</a>
+        <a href="order.html">訪客訂餐</a>
+        <a href="transport.html">交通資訊</a>
+        <a href="login.html">網站管理</a>
+    </nav>
+    <div class="title">
+        <h1>訪客訂餐</h1>
+    </div>
+    <div class="box">
+        <div class="menu">
+            <div v-for="i in 4">
+                <div>{{menu[i-1]}}</div>
+                <div>{{pice[i-1]}}</div>
+                <div>
+                    <button class="btn" @click="num[i-1]++">+</button>
+                    {{num[i-1]}}
+                    <button class="btn" @click="(num[i-1]!=0)&&num[i-1]--">-</button>
+                </div>
+            </div>
+        </div>
+        <div class="send">
+            <h2>總價：${{sum}}</h2>
+            <button class="important" @click="send">送出</button>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, computed, onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            let menu = ref(["義大利麵","焗飯","可樂","紅茶"])
+            let pice =ref([120,100,35,30])
+            let num = ref([0,0,0,0])
+            const sum = computed(() => {
+                let s = 0;
+                for(let i = 0; i< 4; i++) s += num.value[i] * pice.value[i]
+                return s
+            })
+            const send = async () =>{
+                if(sum.value != 0){
+                    let content = []
+                    for(let i = 0; i < 4; i++){
+                        if(num.value[i]!=0) content.push(menu.value[i] + "＊" + num.value[i])
+                    }
+                    if(confirm(`您的餐點為：${content.toString()}；價格為：${sum.value}`)){
+                        await fetch(`api.php?new_order&content=${content.toString()}&sum=${sum.value}`)
+                        location.reload()
+                    }
+                }else{
+                    alert("請先選擇餐點")
+                }
+            }
+            return{menu, pice, num, send, sum}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+    .menu{
+        width: 50%; display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .menu > div{
+        border: 1px solid cornflowerblue;
+        border-radius: 8px;
+        display: grid;
+        margin: 10px;
+        grid-template-columns: repeat(3,1fr);
+    }
+    .menu > div > div{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>

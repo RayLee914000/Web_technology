@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>快樂旅遊網</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="vue-3.2.31.global.js"></script>
+</head>
+<body>
+<div id="app">
+    <nav>
+        <button onclick="location.href='index.html'">首頁</button>
+        <button onclick="location.href='comment.html'">訪客留言</button>
+        <button onclick="location.href='book.html'">訪客訂房</button>
+        <button onclick="location.href='order.html'">訪客訂餐</button>
+        <button onclick="location.href='transport.html'">交通資訊</button>
+        <button onclick="location.href='admin.php'">網站管理</button>
+    </nav>
+    <div class="title">
+        <h1>訪客訂餐</h1>
+    </div>
+    <div class="box">
+        <fieldset>
+            <legend>主食</legend>
+            <table>
+                <tr>
+                    <td>名稱</td>
+                    <td>價格</td>
+                    <td>數量</td>
+                </tr>
+                <tr v-for="i in 2">
+                    <td>{{name[i-1]}}</td>
+                    <td>{{pice[i-1]}}</td>
+                    <td><input type="number" v-model="num[i-1]" min="0"></td>
+                </tr>
+            </table>
+        </fieldset>
+        <fieldset>
+            <legend>飲料</legend>
+            <table>
+                <tr>
+                    <td>名稱</td>
+                    <td>價格</td>
+                    <td>數量</td>
+                </tr>
+                <tr v-for="i in 2">
+                    <td>{{name[i+1]}}</td>
+                    <td>{{pice[i+1]}}</td>
+                    <td><input type="number" v-model="num[i+1]" min="0"></td>
+                </tr>
+            </table>
+        </fieldset>
+        <div>
+            <p>總價：{{sum}}</p>
+        </div>
+        <div class="send">
+            <button class="cancel" @click="cancel">取消</button>
+            <button class="btn" @click="send">送出</button>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref,reactive,onMounted, computed} = Vue
+    Vue.createApp({
+        setup(){
+            let pice = reactive([100,100,35,30])
+            let num = ref([0,0,0,0])
+            let name = reactive(["義大利麵", "窯烤披薩","可樂","檸檬紅茶"])
+            const sum = computed(() => {
+                let s = 0
+                for(let i = 0; i < 4; i++){
+                    s+= num.value[i] * pice[i]
+                }
+                return s
+            })
+            const cancel = () => {
+                num.value = [0,0,0,0]
+            }
+            const send = async() => {
+                let str = ""
+                let s = 0
+                for(let i = 0; i<=3; i++){
+                    if(num.value[i]!=0){
+                        str+=name[i] + " *" + num.value[i]
+                        s += pice[i] * num.value[i]
+                    }
+                }
+                if(confirm(`您的餐點為：${str}；總價為 ：${s}`)){
+                    let form = new FormData()
+                    form.append("content", str)
+                    form.append("pice",s)
+                    let resquest = await fetch("api.php?order",{
+                        method:"post",
+                        body:form
+                    })
+                    let json = await resquest.json()
+                    if(json == "success"){
+                        location.href="index.html"
+                    }
+                }
+            }
+            return{pice,num,name,sum,cancel,send}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+    fieldset{
+        border: 1px solid cornflowerblue;
+        border-radius: 8px;
+    }
+    legend{
+        color: cornflowerblue;
+    }
+    td{
+        width: 150px;
+        text-align: center;
+    }
+</style>

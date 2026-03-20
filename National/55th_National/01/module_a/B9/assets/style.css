@@ -1,0 +1,19 @@
+:root{
+    --size: 50%;
+}
+.a{
+    clip-path: inset(0 50% 0 0);
+}
+.b{
+    clip-path: inset(0 0 0 50%);
+}
+img{
+    position: absolute;
+    width: 500px;
+}
+input{
+    position: absolute;
+    width: 500px;
+    z-index: 10;
+    height: 333px;
+}

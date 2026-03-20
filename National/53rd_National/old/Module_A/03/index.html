@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+        }
+        label{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: max-content;
+        }
+        .check{ display: none;margin-right:12px }
+        .text{ position: relative }
+        input:checked{ display: none }
+        input:checked~.check{display: block}
+        input:checked~.text{
+            color: gray;
+            font-style: italic;
+        }
+        .text::before{
+            content:" ";
+            background:black;
+            height: 1px;
+            width: 100%;
+            position: absolute;
+            top: 50%;
+            transition: .3s;
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+        input:checked~.text::before{
+            transition: .3s;
+            transform: scaleX(1);
+        }
+    </style>
+</head>
+<body>
+<h1>Todo List</h1>
+<label for="item1">
+    <input type="checkbox" name="" id="item1">
+    <span class="check">√</span>
+    <span class="text">Item 1</span>
+</label>
+<label for="item2">
+    <input type="checkbox" name="" id="item2">
+    <span class="check">√</span>
+    <span class="text">Item 2</span>
+</label>
+<label for="item3">
+    <input type="checkbox" name="" id="item3">
+    <span class="check">√</span>
+    <span class="text">Item 3</span>
+</label>
+<label for="item4">
+    <input type="checkbox" name="" id="item4">
+    <span class="check">√</span>
+    <span class="text">Item 4</span>
+</label>
+</body>
+</html>

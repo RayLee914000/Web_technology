@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="vue3.js"></script>
+</head>
+<body>
+<div id="app">
+    <nav>
+        <h1 style="font-size: 35px;">快樂旅遊網</h1>
+        <a href="index.html">首頁</a>
+        <a href="comment.html">訪客留言</a>
+        <a href="book.html">訪客訂房</a>
+        <a href="order.html">訪客訂餐</a>
+        <a href="transport.html">交通資訊</a>
+        <a href="login.php">網站管理</a>
+    </nav>
+    <div class="title">
+        <h1>訪客留言 列表</h1>
+        <button class="important" onclick="location.href='new_comment.html'">新增留言</button>
+    </div>
+    <div class="box" style="justify-content: start;">
+        <div style="width: 90%;" v-for="(item, idx) in comments">
+            <div class="content" v-if="item.delete_time==null">
+                <div class="name">{{item.name}}</div>
+                <div class="comment">{{item.content}}</div>
+                <div class="img">
+                    <img :src="item.img" alt="" style="max-height: 95%;max-width: 95%;">
+                </div>
+                <div class="date">
+                    <p>發表於：{{item.create_time}}</p>
+                    <p v-if="item.create_time!=item.update_time">修改於：{{item.update_time}}</p>
+                </div>
+                <div class="data">
+                    <p v-if="item.email_state==1">E-mail：{{item.email}}</p>
+                    <p v-if="item.phone_state==1">電話：{{item.phone}}</p>
+                </div>
+                <div class="set">
+                    <p v-if="item.top==1" style="color: cornflowerblue;">已置頂</p>
+                    <p>留言序號：</p>
+                    <input type="text" v-model="serials[idx]">
+                    <div style="display: flex;">
+                        <button class="cancel" @click="set(idx)">編輯</button>
+                        <button class="cancel" @click="del(idx)">刪除</button>
+                    </div>
+                </div>
+                <div class="reply" v-if="item.reply!=''">管理員回覆：{{item.reply}}</div>
+            </div>
+            <div class="del_content" v-else>
+                <div class="del_name">{{item.name}}</div>
+                <div class="del_comment"></div>
+                <div class="del_date">
+                    <p>發表於:{{item.create_time}}</p>
+                    <p>刪除於:{{item.delete_time}}</p>
+                </div>
+                <div class="del_set"><h2>已刪除</h2></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, reactive, onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            let comments = ref([])
+            let serials = ref([])
+
+            let set = (idx) => {
+                if(comments.value[idx].serial == serials.value[idx]){
+                    location.href=`set_comment.php?id=${comments.value[idx].id}`
+                }else{
+                    alert("留言序號錯誤")
+                }
+            }
+            let del = async(idx) => {
+                if(comments.value[idx].serial == serials.value[idx]){
+                    if(confirm("確定刪除嗎？")){
+                        let resquest = await fetch(`api.php?del_comment&id=${comments.value[idx].id}`)
+                        location.reload()
+                    }
+                }else{
+                    alert("留言序號錯誤")
+                }
+            }
+
+            onMounted(async() => {
+                let resquest = await fetch("api.php?all_comment")
+                let json = await resquest.json()
+                json.forEach(element => {
+                    comments.value.push(element)
+                });
+                serials.value.length = comments.value.length
+            })
+            return{comments, serials, set, del}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+    .box{
+        justify-content: start;
+        overflow-y: auto;
+    }
+    .content{
+        height: 240px;
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: repeat(6, 40px);
+        margin: 5px;
+    }
+    .content > div, .del_content > div{
+        border: 1px solid cornflowerblue;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        font-size: 20px;
+    }
+    .name{
+        grid-column: 1/4;
+        grid-row: 1/4;
+    }
+    .comment{
+        grid-column: 4/9;
+        grid-row: 1/4;    
+    }
+    .img{
+        grid-column: 9/11;
+        grid-row: 1/4;        
+    }
+    .date{
+        grid-column: 1/11;
+        grid-row: 4/5;    
+    }
+    .data{
+        grid-column: 1/11;
+        grid-row: 5/6;    
+    }
+    .reply{
+        grid-column: 1/13;
+        grid-row: 6/7;
+        background: gainsboro;
+    }
+    .set{
+        flex-direction: column;
+        grid-column: 11/13;
+        grid-row: 1/6;
+    }
+    .del_content{
+        height: 150px;
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: repeat(3, 50px);
+        margin: 5px;
+    }
+    .del_name{
+        grid-column: 1/4;
+        grid-row: 1/3;
+    }
+    .del_comment{
+        grid-column: 4/11;
+        grid-row: 1/3;    
+    }
+    .del_date{
+        grid-column: 1/11;
+        grid-row: 3/4;        
+    }
+    .del_set{
+        grid-column: 11/13;
+        grid-row: 1/4;
+    }
+</style>

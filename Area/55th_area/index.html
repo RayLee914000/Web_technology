@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="vue.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <img src="" alt="LOGO">
+            <h1>臺灣人工智慧公會管理系統</h1>
+        </header>
+        <hr>
+        <div class="menu">
+            <button onclick="location='index.html'">首頁</button>
+            <button>展示A</button>
+            <button>展示B</button>
+            <button>GTIN批次驗證</button>
+            <button>產品查詢</button>
+            <button onclick="location='admin.html'">管理</button>
+        </div>
+    </div>
+    <script>
+        const {ref} = Vue
+        Vue.createApp({
+            setup(){
+
+                return {}
+            }
+        }).mount("#app")
+    </script>
+</body>
+</html>

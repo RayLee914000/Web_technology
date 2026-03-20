@@ -1,0 +1,44 @@
+body, .box{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background: black;
+    width: 100%;
+    height: 100vh;
+    padding: 0;
+    margin: 0;
+    filter: contrast(30);
+}
+header, footer{
+    position: absolute;
+    width: 90%;
+    background: white;
+    height: 10vh;
+    border-radius: 5vh;
+    filter: blur(10px);
+}
+header{
+    top: 15px;
+}
+footer{
+    bottom: 15px;
+}
+.ball{
+    height: 8vh;
+    width: 8vh;
+    top: 5vh;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    animation: ani infinite 2s linear;
+    filter: blur(10px);
+}
+@keyframes ani {
+    0%{
+        top: 5vh;
+    }
+    100%{
+        top: 85vh;
+    }
+}

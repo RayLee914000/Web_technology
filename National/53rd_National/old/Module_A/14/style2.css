@@ -1,0 +1,51 @@
+body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    padding:0;
+}
+.box{
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    border: 1px solid black;
+}
+.box_item{
+    width: 40px;
+    height: 40px;
+    background: var(--bg);
+    border: 1px solid black;
+}
+.color{
+    display: flex;
+}
+.color_item{
+    margin: 10px;
+    background: var(--bg);
+    width: 40px;
+    height: 40px;
+    border-radius: 60px;
+    border: 3px solid gray;
+}
+.box_item > div{
+    width: 100%;
+    height: 100%;
+}
+.r{
+    background: red;
+}
+.g{
+    background: green;
+}
+.b{
+    background: blue;
+}
+.bl{
+    background: black;
+}
+.w{
+    background: white;
+}

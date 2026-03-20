@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="vue3.js"></script>
+</head>
+<body>
+<div id="app">
+    <nav>
+        <h1>快樂旅遊網</h1>
+        <a href="index.html">首頁</a>
+        <a href="comment.html">訪客留言</a>
+        <a href="book.html">訪客訂房</a>
+        <a href="order.html">訪客訂餐</a>
+        <a href="transport.html">交通資訊</a>
+        <a href="login.php">網站管理</a>
+    </nav>
+    <div class="title">
+        <h1>訪客訂房</h1>
+    </div>
+    <div class="box" style="flex-direction: row;">
+        <div class="data">
+            <div class="data_title">
+                <p style="cursor: pointer;user-select: none;">前一個月<<</p>
+                <p style="user-select: none;">{{year}}年 {{month}}月</p>
+                <p style="cursor: pointer;user-select: none;">>>下一個月</p>
+            </div>
+            <table>
+                <tr class="week">
+                    <td>日</td>
+                    <td>一</td>
+                    <td>二</td>
+                    <td>三</td>
+                    <td>四</td>
+                    <td>五</td>
+                    <td>六</td>
+                </tr>
+                <tr v-for="(item, idx) in DayForMonth">
+                    <td v-for="i in 7" @click="DaySelect(idx, i-1)" :class="(DayState(idx, i-1)?'selected':'')">
+                        <p>{{item[i-1][0]}}</p>
+                        <p v-if="item[i-1]!=''">$5000/{{item[i-1][1]}}間</p>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="data">
+            <div class="input">
+                <select style="width: 100%;" v-model="room_num">
+                    <option v-for="i in 8" :value="i">{{i}}間</option>
+                </select>
+                <label>訂房間數</label>
+            </div>
+            <div class="input">
+                <input type="text" disabled :value="day_num+'天'">
+                <label>入住天數</label>
+            </div>
+            <div class="input">
+                <input type="text" disabled v-model="first_day">
+                <label>入住日期</label>
+            </div>
+            <div class="input">
+                <input type="text" disabled v-model="last_day">
+                <label>退房前日</label>
+            </div>
+            <div class="input">
+                <input type="text" disabled :value="'Room'+room.toString()">
+                <label>房號</label>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 50%;">
+                <button class="btn" @click="AutoSelectRoom">自動產生房號</button>
+                <button class="btn" @click="SelectRoom">選擇房號</button>
+            </div>
+            <div class="send">
+                <button class="cancel" @click="reset">重設</button>
+                <button class="important" @click="check=true">確定送出</button>
+            </div>
+        </div>
+    </div>
+    <div class="select" v-if="select==true">
+        <div class="title">
+            <h1>選擇房間</h1>
+        </div>
+        <div class="box">
+            <h1>{{first_day}}</h1>
+            <div v-for="i in 2" style="width: 60%; display: flex; align-items: center; justify-content: space-between;">
+                <div class="room" v-for="j in 4" :style="{background:(!room_state[(i-1)*4+j-1])?'blue':(room_select.includes((i-1)*4+j)?'yellow':'white')}" @click="(!room_select.includes((i-1)*4+j)&&room_select.length<room_num)?room_select.push((i-1)*4+j):false">
+                    <p>Room{{(i-1)*4+j}}</p>
+                    <p>{{(!room_state[(i-1)*4+j-1])?'已訂房':'空房'}}</p>
+                </div>
+            </div>
+            <div class="send">
+                <button class="cancel" @click="select=false">放棄離開</button>
+                <button class="cancel" @click="room_select=[]">取消選取</button>
+                <button class="important" @click="room=room_select;select=false">確定選取</button>
+            </div>
+        </div>
+    </div>
+    <div class="check" v-if="check==true">
+        <div class="title">
+            <h1>訪客訂房 已選擇的訂房資訊再確認</h1>
+        </div>
+        <div class="box">
+            <div class="input" style="width: 50%;">
+                <input type="text" disabled :value="room_num + '間'">
+                <label>訂房間數</label>
+            </div>
+            <div class="input" style="width: 50%;">
+                <input type="text" disabled :value="'Room'+room">
+                <label>房號</label>
+            </div>
+            <div class="input" style="width: 50%;">
+                <input type="text" disabled :value="room_num+'天'">
+                <label>入住天數</label>
+            </div>
+            <div class="input" style="width: 50%;">
+                <input type="text" disabled v-model="first_day">
+                <label>入住日期</label>
+            </div>
+            <div class="input" style="width: 50%;">
+                <input type="text" disabled v-model="last_day">
+                <label>退房前日</label>
+            </div>
+            <div class="input" style="width: 50%;">
+                <input type="text" disabled :value="'$'+day_num*5000+'元'">
+                <label>總金額</label>
+            </div>
+            <div class="input" style="width: 50%;">
+                <input type="text" disabled :value="'$'+day_num*1500+'元 (總金額之30%)'">
+                <label>需付討金</label>
+            </div>
+            <div class="send">
+                <button class="cancel" @click="check=false">取消</button>
+                <button class="important" @click="send">確定訂房</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, reactive, onMounted, Computed} = Vue
+    Vue.createApp({
+        setup(){
+            let year = ref(2024)
+            let month = ref(3)
+            let DayForMonth = ref([])
+            let first = ref(null)
+            let last = ref(null)
+            let room_state = ref([true,true,true,true,true,true,true,true])
+            let room_select = ref([])
+            let select = ref(false)
+            let check = ref(false)
+            let room_num = ref(1)
+            let day_num = ref(0)
+            let first_day = ref("")
+            let last_day = ref("")
+            let room = ref([])
+
+            const reset = () => {
+                first.value = null
+                last.value = null
+                day_num.value = 0
+                first_day.value = ""
+                last_day.value = ""
+                room.value = []
+            } 
+
+            const send = () => {
+                localStorage.setItem("first", first.value)
+                localStorage.setItem("last", last.value)
+                localStorage.setItem("room", room.value.toString())
+                location.href='book_data.html'
+            }
+
+            const AutoSelectRoom = async() => {
+                room.value = []
+                if(first.value == null){
+                    alert("請先選擇日期")
+                    return
+                }
+                room_state.value = [true,true,true,true,true,true,true,true]
+                for(let i = first.value; i <= last.value; i+=86400000){
+                    let resquest = await fetch(`api.php?room_num&time=${i}`)
+                    let json = await resquest.json()
+                    json.forEach(element => {
+                        element.room.split(",").forEach(e => {
+                            room_state.value[e - 1] = false
+                        })
+                    })
+                }
+                if(room_state.value.filter((e)=> e==true).length >= room_num.value){
+                    for(let i = 1; i <= room_num.value; i++){
+                        let rand = Math.floor(Math.random() * 8)
+                        while(!room_state.value[rand]){
+                            rand = Math.floor(Math.random() * 8)
+                        }
+                        room_state.value[rand] = false
+                        room.value.push(rand + 1)
+                    }
+                }else{
+                    alert("沒有符合的房間")
+                }
+            }
+
+            const SelectRoom = async() => {
+                if(first.value == null){
+                    alert("請先選擇日期")
+                    return
+                }if(first.value!=last.value){
+                    alert("僅可在單日使用")
+                    return
+                }
+                room_state.value = [true,true,true,true,true,true,true,true]
+                for(let i = first.value; i <= last.value; i+=86400000){
+                    let resquest = await fetch(`api.php?room_num&time=${i}`)
+                    let json = await resquest.json()
+                    json.forEach(element => {
+                        element.room.split(",").forEach(e => {
+                            room_state.value[e - 1] = false
+                        })
+                    })
+                }
+                room_select.value = []
+                select.value = true
+                room.value.forEach(e => {
+                    room_select.value.push(e)
+                })
+            }
+
+            const DaySelect = (i, j) => {
+                let date = new Date(year.value, month.value - 1, DayForMonth.value[i][j][0])
+                let time = date.getTime()
+                let Week = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"]
+                let day = date.getFullYear()+"-"+(date.getMonth()+1)+"-"+date.getDate()+Week[date.getDay()]
+                if(first.value == null){
+                    first.value = time
+                    last.value = time
+                    first_day.value = day
+                    last_day.value = day
+                }
+                if(first.value == last.value && time > first.value){
+                    last.value = time
+                    last_day.value = day
+                }
+                day_num.value = (last.value - first.value) / 86400000 + 1
+                room.value = []
+            }
+
+            const DayState = (i, j) => {
+                if(first.value == null)
+                    return false
+                let time = new Date(year.value, month.value - 1, DayForMonth.value[i][j][0]).getTime()    
+                return first.value<=time && last.value >= time
+            }
+
+            const getDay = async() => {
+                let num = new Date(year.value, month.value, 0).getDate()
+                DayForMonth.value = []
+                DayForMonth.value.push(["","","","","","",""])
+                let idx = 0
+                for(let i = 1; i <= num; i++){
+                    let date = new Date(year.value, month.value - 1, i)
+                    let resquest = await fetch(`api.php?room_num&time=${date.getTime()}`)
+                    let json = await resquest.json()
+                    let state = [true, true, true, true, true, true, true, true]
+                    json.forEach(e => {
+                        e.room.split(",").forEach(e2 => {
+                            state[e2 - 1] = false
+                        })
+                    })
+                    DayForMonth.value[idx][date.getDay()] = [i, state.filter(e => e==true).length]
+                    if(date.getDay()==6){
+                        idx++
+                        DayForMonth.value.push(["","","","","","",""])
+                    }
+                }
+            }
+
+            onMounted(async() => {
+                getDay()
+            })
+            return{year, month, DayForMonth, DayState, DaySelect, room_num, day_num, first_day, last_day, room, 
+                AutoSelectRoom, SelectRoom, reset, select, check, room_state, room_select, send
+            }
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+    .data{
+        width: 45%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .data_title{
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        background: cornflowerblue;
+        border-radius: 8px;
+        color: white;
+    }
+    table{
+        width: 100%;
+    }
+    td{
+        border: 3px solid white;
+        background: gainsboro;
+        height: 75px;
+        text-align: center;
+        user-select: none;
+    }
+    .selected{
+        background: blueviolet;
+        color: white;
+    }
+    td > p {
+        margin: 0;
+    }
+    .week > td{
+        height: 30px;
+    }
+    .select, .check{
+        background: rgb(0,0,0,0.5);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100vw; height: 100vh;
+        position: absolute;
+        top: 0; left: 0;
+    }
+    .room{
+        width: 150px; height: 100px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid cornflowerblue;
+        border-radius: 8px;
+        margin: 5px;
+        user-select: none;
+    }
+    .room > p {
+        margin: 0;
+    }
+</style>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="vue.global.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <nav>
+            <h1>WELCOME LYON</h1>
+            <div>
+                <span>Link</span>
+                <span>Link</span>
+                <span>Link</span>
+            </div>
+        </nav>
+        <div class="call-to-action">
+            <img src="images/cover.jpg" alt="cover">
+            <button>Call to Action</button>
+        </div>
+        <br>
+        <div class="map">
+            <h2>Map Attrations</h2>
+            <img src="images/lyon-map.jpg" alt="lyon">
+            <div>
+                <div>
+                    <div>
+                        <div class="box">
+                            <img src="images/attraction-a.jpg" alt="parc de la tete d'Or">
+                            <p>Parc de la Tete d'Or</p>
+                        </div>
+                        <div class="box">
+                            <img src="images/attraction-b.jpg" alt="street">
+                            <p>Street</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="box">
+                            <img src="images/attraction-c.jpg" alt="river">
+                            <p>River</p>
+                        </div>
+                        <div class="box">
+                            <img src="images/all-attractions.jpg" alt="all-attractions">
+                            <p>All attractions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="video-playback">
+            <h2>影片重播</h2>
+        </div>
+        <div style="display: flex;width: 80%;align-items: center;">
+            <div class="essential" style="width: 50%;">
+                <h2>Essential</h2>
+                <h2>Information</h2>
+                <p>Contact: 04 72 10 30 30</p>
+                <p>Address: Mairie de Lyon, 69205 Lyon cedex 01</p>
+                <button>Read it Loud</button>
+            </div>
+            <div class="event" style="width: 50%;">
+                <h2>Latest Events</h2>
+                <div>
+                    <div class="card">
+                        <img src="latest-events-images/worldskills-2024-p.jpg" alt="worldskills-2024-p">
+                        <p>Lyon accueille la finale mondiale des Worldskills 2024</p>
+                    </div>
+                    <div class="card">
+                        <img src="latest-events-images/fda-p.jpg" alt="fda">
+                        <p>Forum des associations 2024</p>
+                    </div>
+                    <div class="card">
+                        <img src="latest-events-images/lyon-kayak-p-0.jpg" alt="lyon">
+                        <p>Lyon Kayak</p>
+                    </div>
+                    <div class="card">
+                        <img src="latest-events-images/semaine-bleue-2024-p.jpg" alt="semaine">
+                        <p>La semaine bleue 2024</p>
+                    </div>
+                    <div class="card">
+                        <img src="latest-events-images/village-des-metiers-p.jpg" alt="village">
+                        <p>Le Village des Métiers</p>
+                    </div>
+                    <div class="card">
+                        <img src="latest-events-images/journees_portes_ouvertes_entreprises_2023_p.jpg" alt="journees_portes_ouvertes_entreprises_2023_p">
+                        <p>Les Journées Portes Ouvertes des Entreprises</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="other">
+            <h2>Other Information</h2>
+            
+        </div>
+        <br>
+        <div class="contact">
+            <h2>Contact Us</h2>
+            <div>
+                <div>
+                    <p>First name</p>
+                    <input type="text">
+                </div>
+                <div>
+                    <p>Email</p>
+                    <input type="text">
+                </div>
+            </div>
+            <div>
+                <div>
+                    <p>Last name</p>
+                    <input type="text">
+                </div>
+                <div>
+                    <p>Phone</p>
+                    <input type="text">
+                </div>
+            </div>
+        </div>
+        <br>
+        <footer>
+            <h2>頁尾</h2>
+            
+            <div>
+                <p>About Us</p>
+                <p>Getting Here</p>
+                <p>FAQs</p>
+                <p>Places to Stay</p>
+            </div>
+            <div>
+                <p>Things to Do</p>
+                <p>Events Calendar</p>
+                <p>Restaurants</p>
+                <p>Nightlife</p>
+            </div>
+            <div>
+                <p>Shopping</p>
+                <p>Plan Your Trip</p>
+                <p>Contact Us</p>
+                <p>Newsletter Signup</p>
+            </div>
+        </footer>
+    </div>
+    <script>
+        const {ref, reactive, onMounted} = Vue
+        Vue.createApp({
+            setup(){
+
+                return {}
+            }
+        }).mount("#app")
+    </script>
+</body>
+</html>

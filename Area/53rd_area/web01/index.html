@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #app{
+            min-height: 100vh;
+        }
+        .body>div{
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <form action="api.php?login" class="body" method="post">
+        <h1>咖啡商品展示系統</h1>
+        <div>
+            <p>帳號：</p>
+            <input type="text" name="acc">
+        </div>
+        <div>
+            <p>密碼：</p>
+            <input type="text" name="pw">
+        </div>
+        <div>
+            <p>輸入框提示規則：</p>
+            <p v-if="sort==1">由小到大排序</p>
+            <p v-else>由大到小排序</p>
+        </div>
+        <div>
+            <img v-for="item in verify" :src="'img.php?val='+item" alt="">
+            <button @click="get" type="button">驗證碼重新產生</button>
+            <button @click="get" type="button">重新產生</button>
+        </div>
+        <div>
+            <p>圖形驗證碼：</p>
+            <input type="text" v-model="v" name="verify" @input="input">
+            <input type="hidden" name="ans" v-model="ans">
+        </div>
+        <div>
+            <input type="submit" value="送出按鈕">
+            <input type="reset" value="重設">
+        </div>
+    </form>
+</div>
+<script>
+    const {ref,reactive,onMounted} = Vue
+    Vue.createApp({
+        setup(){
+            verify = reactive([])
+            sort = ref()
+            ans = ref("")
+            v = ref("")
+            const get = async () => {
+                verify.splice(0,4)
+                let res = await fetch("verify.php")
+                let data = await res.json()
+                data[0].forEach((e) => verify.push(e))
+                sort.value = data[1]
+                ans.value = data[2]
+            }
+            onMounted(() => {
+                get()
+            })
+            const input = () => {
+                let url = (location.href).replace("index.html","") + "img.php?val="
+                v.value = (v.value).replace(url,"")
+            }
+            return{verify,sort,ans,v,get,input}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

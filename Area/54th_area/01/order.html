@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <nav>
+        <h1>快樂旅遊網</h1>
+        <a href="index.html">首頁</a>
+        <a href="comment.html">訪客留言</a>
+        <a href="book.html">訪客訂房</a>
+        <a href="order.html">訪客訂餐</a>
+        <a href="transport.html">交通資訊</a>
+        <a href="login.php">網站管理</a>
+    </nav>
+    <div class="title">
+        <h1>訪客訂餐</h1>
+    </div>
+    <div class="box">
+        <div class="menu">
+            <fieldset>
+                <legend>主食</legend>
+                <div v-for="i in 2" style="display: flex; align-items: center; justify-content: space-around;">
+                    <p style="width: 75px; text-align: center;">{{menu[i-1]}}</p>
+                    <p style="width: 50px; text-align: center;">${{pice[i-1]}}</p>
+                    <button class="btn" @click="num[i-1]++">+</button>
+                    <p style="width: 30px; text-align: center;">{{num[i-1]}}</p>
+                    <button class="btn" @click="(num[i-1]!=0)?num[i-1]--:num[i-1]">-</button>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>飲料</legend>
+                <div v-for="i in 2" style="display: flex; align-items: center; justify-content: space-around;">
+                    <p style="width: 75px; text-align: center;">{{menu[i+1]}}</p>
+                    <p style="width: 50px; text-align: center;">${{pice[i+1]}}</p>
+                    <button class="btn" @click="num[i+1]++">+</button>
+                    <p style="width: 30px; text-align: center;">{{num[i+1]}}</p>
+                    <button class="btn" @click="(num[i+1]!=0)?num[i+1]--:num[i+1]">-</button>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>甜點</legend>
+                <div v-for="i in 2" style="display: flex; align-items: center; justify-content: space-around;">
+                    <p style="width: 75PX; text-align: center;">{{menu[i+3]}}</p>
+                    <p style="width: 50px; text-align: center;">${{pice[i+3]}}</p>
+                    <button class="btn" @click="num[i+3]++">+</button>
+                    <p style="width: 30px; text-align: center;">{{num[i+3]}}</p>
+                    <button class="btn" @click="(num[i+3]!=0)?num[i+3]--:num[i+3]">-</button>
+                </div>
+            </fieldset>
+        </div>
+        <p>總價為：${{sum}}</p>
+        <div class="send">
+            <button class="cancel" @click="cancel">取消</button>
+            <button class="btn" @click="send">送出</button>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, reactive, onMounted, computed} = Vue
+    Vue.createApp({
+        setup(){
+            let menu = reactive(["義大利麵","焗飯","可樂","雪碧", "布丁", "果凍"])
+            let pice = reactive([120,100,35,30,45,30])
+            let num = reactive([0,0,0,0,0,0])
+
+            const sum = computed(() => {
+                let s = 0
+                for(let i = 0; i < 6; i++)
+                    s += pice[i] * num[i]
+                return s
+            })
+            const cancel = () => {
+                for(let i = 0 ; i < 6; i++){
+                    num[i] = 0
+                }
+            }
+            const send = async() => {
+                let orders = ""
+                let s = 0
+                for(let i = 0; i < 6; i++){
+                    if(num[i]!=0){
+                        orders += menu[i] + "*" + num[i] + ","
+                        s += num[i] * pice[i]
+                    }
+                }
+                orders = orders.slice(0,-1)
+                if(confirm(`您的餐點為：${orders}; 總價為：${s}`)){
+                    let form = new FormData()
+                    form.append("orders", orders)
+                    form.append("sum", s)
+                    let resquest = await fetch(`api.php?new_order`,{
+                        method:"post",
+                        body: form
+                    })
+                    location.href="index.html"
+                }
+            }
+            return{menu, pice, num, sum, cancel, send}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+    .menu{
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        width: 100%;
+    }
+    fieldset{
+        border-radius: 8px;
+        user-select: none;
+    }
+</style>

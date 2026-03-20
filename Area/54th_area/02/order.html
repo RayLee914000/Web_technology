@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="vue3.js"></script>
+</head>
+<body>
+<div id="app">
+    <nav>
+        <h1>快樂旅遊網</h1>
+        <a href="index.html">首頁</a>
+        <a href="comment.html">訪客留言</a>
+        <a href="book.html">訪客訂房</a>
+        <a href="order.html">訪客訂餐</a>
+        <a href="transport.html">交通資訊</a>
+        <a href="login.php">網站管理</a>
+    </nav>
+    <div class="title">
+        <h1>訪客訂餐</h1>
+    </div>
+    <div class="box">
+        <div style="width: 100%; display: flex; justify-content: space-around; align-items: center;">
+            <fieldset>
+                <legend>主餐</legend>
+                <div v-for="i in 2" style="display: flex; align-items: center; justify-content: space-between;">
+                    <p>{{menu[i - 1]}}</p>
+                    <p>{{pice[i - 1]}}</p>
+                    <button class="btn" @click="num[i - 1]++">+</button>
+                    <p>{{num[i - 1]}}</p>
+                    <button class="btn" @click="(num[i - 1]==0)?false:num[i - 1]--">-</button>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>飲料</legend>
+                <div v-for="i in 2" style="display: flex; align-items: center; justify-content: space-between;">
+                    <p>{{menu[i + 1]}}</p>
+                    <p>{{pice[i + 1]}}</p>
+                    <button class="btn" @click="num[i + 1]++">+</button>
+                    <p>{{num[i + 1]}}</p>
+                    <button class="btn" @click="(num[i + 1]==0)?false:num[i - 1]--">-</button>
+                </div>
+            </fieldset>
+        </div>
+        <div>
+            <p>總價：{{sum}}</p>
+        </div>
+        <div class="send">
+            <div class="btn" @click="send">送出</div>
+        </div>
+    </div>
+</div>
+<script>
+    const {ref, reactive, onMounted, computed} = Vue
+    Vue.createApp({
+        setup(){
+            let menu = reactive(["義大利麵","焗烤","可可","咖啡"])
+            let pice = reactive([120,100,50,45])
+            let num = ref([0,0,0,0])
+
+            let sum = computed(() => {
+                let s = 0
+                for(let i = 0; i < 4; i++){
+                    s += num.value[i] * pice[i]
+                }
+                return s
+            })
+            
+            let send = async() => {
+                let s = 0;
+                let content = []
+                for(let i = 0; i < 4; i++){
+                    if(num.value[i] != 0){
+                        s += pice[i] * num.value[i]
+                        content.push(menu[i] + "*" + num.value[i])
+                    }
+                }
+                if(confirm(`您的餐點為：${content.toString()}; 總價為：${s}`)){
+                    let form = new FormData()
+                    form.append("content", content.toString())
+                    form.append("sum", s)
+                    let resquest = await fetch(`api.php?new_order`,{
+                        method: "post",
+                        body: form
+                    })
+                    location.href='index.html'
+                }
+            }
+            return{menu, pice, num, sum, send}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+    fieldset{
+        border-radius: 8px;
+    }
+    fieldset > div > p{
+        width: 75px;
+        text-align: center;
+    }
+</style>

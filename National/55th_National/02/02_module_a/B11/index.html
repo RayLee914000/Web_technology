@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="vue.js"></script>
+</head>
+<body>
+<div id="app">
+    <div class="box" :class="data=='day'?'day_state':'night_state'">
+        <img src="images/4.png" alt="" class="big_windy windy">
+        <img src="images/4.png" alt="" class="small_windy windy">
+        <div class="sun_moon">
+            <img src="images/2.png" alt="sun" class="sun">
+            <img src="images/3.png" alt="moon" class="moon">
+        </div>
+        <img class="bg" src="images/1.png" alt="">
+        <button class="day" @click="data='day'">Day</button>
+        <button class="night" @click="data='night'">Night</button>
+    </div>
+</div>
+<script>
+    const {ref} = Vue
+    Vue.createApp({
+        setup(){
+            let data = ref("night")
+            return{data}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

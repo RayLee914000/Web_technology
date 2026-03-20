@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        {{room}}
+        <select v-model="num">
+            <option v-for="i in 8" :value="i">{{i}}間</option>
+        </select>
+        <button class="btn" @click="select_room()">確定</button>
+        <div class="select" v-if="select">
+            <div class="box">
+                <div v-for="i in 2" style="width: 50%; display: flex; align-items: center; justify-content: space-around;">
+                    <div v-for="j in 4" class="room" :style="{background: (!room_state[(i-1)*4+j-1])?'blue':(temporary.includes((i-1)*4+j))?'yellow':'white'}" @click="(!room_state[(i-1)*4+j-1])?true:(num > temporary.length)?temporary.push((i-1)*4+j):true">
+                        <h1>Room{{(i-1)*4+j}}</h1>
+                        <h2>{{(!room_state[(i-1)*4+j-1])?'已訂':'空房'}}</h2>
+                    </div>
+                </div>
+                <div class="send">
+                    <button class="cancel" @click="select = false">放棄離開</button>
+                    <button class="btn" @click="select_room">取消選取</button>
+                    <button class="btn" @click="success_select">確定選取</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const {ref, reactive} = Vue
+        Vue.createApp({
+            setup(){
+                let num = ref(1)
+                let room_state = ref([true,false,true,true,true,true,true,true])
+                let select = ref(false)
+                let temporary = ref([])
+                let room = ref("")
+
+                const select_room = () => {
+                    select.value = true
+                    temporary.value = []
+                    room.value.split(',').forEach(e => {
+                        if(e!="")
+                            temporary.value.push(parseInt(e))
+                    })
+                    console.log(temporary.value.length);
+                }
+                const success_select = () => {
+                    if(temporary.value.length != num.value){
+                        alert("請選擇完所有房間")
+                        return
+                    }
+                    room.value = temporary.value.toString()
+                    select.value = false
+                }
+                
+                return{num, select, select_room, temporary, room, room_state, success_select}
+            }
+        }).mount("#app")
+    </script>
+</body>
+</html>
+<style>
+    .select{
+        background-color: rgb(0,0,0,0.8);
+        width: 100vw; height: 100vh;
+        position: absolute;
+        top: 0;left:0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .room{
+        flex-direction: column;
+        border: 1px solid black;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        padding: 10px 20px;
+        margin: 10px;
+        user-select: none;
+    }
+    .room > h1,.room > h2{
+        margin: 0;
+    }
+</style>

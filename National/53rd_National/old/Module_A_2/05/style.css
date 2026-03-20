@@ -1,0 +1,65 @@
+body{
+    border:1px solid black;
+    padding: 20px;
+}
+div{
+    border: 1px solid black;
+    font-size:25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px;
+}
+@media all and (max-width: 480px){
+    .Header{
+        height: 15vh;
+    }
+    .NewsA{
+        height: 20vh;
+    }
+    .Ad{
+        height: 35vh;
+    }
+    .NewsB{
+        height: 20vh;
+    }
+    .NewsC{
+        height: 20vh;
+    }
+    .Footer{
+        height: 15vh;
+    }
+}
+@media all and (min-width: 1280px){
+    body{
+        display: grid;
+        height: 90vh;
+        grid-template-rows: repeat(5,1fr);
+        grid-template-columns: repeat(24,1fr);
+        grid-gap: 10px;
+    }
+    .Header{
+        grid-column: 1/25;
+        grid-row: 1/2;
+    }
+    .NewsA{
+        grid-column: 1/7;
+        grid-row: 2/3;
+    }
+    .Ad{
+        grid-column: 13/25;
+        grid-row: 2/5;
+    }
+    .NewsB{
+        grid-column: 7/13;
+        grid-row: 2/3;
+    }
+    .NewsC{
+        grid-column: 1/13;
+        grid-row: 3/5;
+    }
+    .Footer{
+        grid-column: 1/25;
+        grid-row: 5/6;
+    }
+}

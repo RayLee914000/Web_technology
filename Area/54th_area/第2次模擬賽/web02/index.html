@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>快樂旅遊網</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="vue-3.2.31.global.js"></script>
+</head>
+<body>
+<div id="app">
+    <nav>
+        <button onclick="location.href='index.html'">首頁</button>
+        <button onclick="location.href='comment.html'">訪客留言</button>
+        <button onclick="location.href='book.html'">訪客訂房</button>
+        <button onclick="location.href='order.html'">訪客訂餐</button>
+        <button onclick="location.href='transport.html'">交通資訊</button>
+        <button onclick="location.href='admin.php'">網站管理</button>
+    </nav>
+    <div class="title">
+        <h1>首頁</h1>
+    </div>
+    <div class="box">
+        <h1>Welcome!</h1>
+    </div>
+</div>
+<script>
+    const {ref,reactive,onMounted} = Vue
+    Vue.createApp({
+        setup(){
+
+            return{}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>
+<style>
+
+</style>

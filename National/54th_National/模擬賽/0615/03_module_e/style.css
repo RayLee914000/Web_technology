@@ -1,0 +1,122 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: "微軟正黑體";
+}
+body, #app{
+    width: 100vw; height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+header{
+    height: 100px;
+    display: flex;
+    width: calc(100% - 100px);
+    padding: 0 50px;
+    align-items: center;
+    justify-content: space-between;
+    background: lightsalmon;
+    color: white;
+}
+footer{
+    height: 100px;
+    display: flex;
+    width: calc(100% - 200px);
+    padding: 0 100px;
+    align-items: center;
+    justify-content: space-between;
+    background: salmon;
+    color: white;
+}
+main{
+    height: calc(100% - 200px);
+    width: 100%;
+    display: flex;
+    /*flex-direction: column;*/
+    /*align-items: center;*/
+    justify-content: center;
+}
+ul{
+   list-style: none;
+}
+input{
+    font-size: 25px;
+    padding: 5px 10px;
+    border: 1px solid lightsalmon;
+    border-radius: 8px;
+}
+#confirm{
+    width: 100%;
+    height: 100%;
+}
+button, main> ul>li{
+    text-align: center;
+    cursor: pointer;
+    font-size: 25px;
+    color: lightsalmon;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: white;
+    border: 1px solid lightsalmon;
+}
+.selected{
+    cursor: pointer;
+    font-size: 25px;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: lightsalmon;
+    border: 1px solid lightsalmon;
+}
+aside{
+    width: 20%;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+    padding-top: 10px;
+}
+#menu{
+    width: calc(100% - 20px); height: calc(100% - 65px);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    overflow-y: auto;
+}
+#menu > div{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    margin: 10px;
+    box-shadow: 0 5px 10px gray;
+    border-radius: 8px;
+}
+.meal-name, .meal-price{
+    margin-top: 10px;
+}
+#addMeal{
+    background: whitesmoke;
+}
+#yetOrderList, #haveOrderedList{
+    width: 90%;
+}
+#yetOrderList > li, #haveOrderedList > li{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+#yetOrderList > li > div, #haveOrderedList > li > div{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 10px;
+    align-items: center;
+}
+#OrderList , #finishOrderList{
+    overflow-y: auto;
+}
+#title{
+    text-decoration: underline;
+}

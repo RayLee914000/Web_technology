@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="vue3.js"></script>
+    <style>
+        .color::before{
+            content: " ";
+            border: 1px solid red;
+            width: 6px;height: 6px;
+            border-radius: 50px;
+            position: absolute;
+            top: calc(50% - 3px);
+            left: calc(50% - 3px);
+        }
+        .color{
+            border: 1px solid black;
+            width: 100px;height: 100px;
+            border-radius: 75px;
+            overflow: hidden;
+            position: absolute;
+        }
+        .px{
+            width: 6px;height:6px;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <input type="file" @input="input">
+    <hr>
+    <div class="color" :style="{'top':position.top+'px','left':position.left+'px'}">
+        <div v-for="item in px" style="display: flex">
+            <div v-for="i in item" class="px" :style="{'background':i}"></div>
+        </div>
+    </div>
+    <canvas ref="canvas" @mousemove="move"></canvas>
+    <p>Color：</p>
+    <p>rgb:{{color.rgb}}</p>
+    <p>hex:{{color.hex}}</p>
+</div>
+<script>
+    const {ref,reactive} = Vue
+    Vue.createApp({
+        setup(){
+            let canvas = ref(null)
+            let px = reactive([])
+            let color = ref({
+                rgb:"",
+                hex:""
+            })
+            let position = ref({
+                top: 100,
+                left:100
+            })
+            const input = (e) => {
+                let reader = new FileReader()
+                reader.onload = () => {
+                    let img = new Image()
+                    img.onload = () => {
+                        let ctx = canvas.value.getContext("2d")
+                        canvas.value.width = img.width
+                        canvas.value.height = img.height
+                        ctx.drawImage(img,0,0)
+                    }
+                    img.src = reader.result
+                }
+                reader.readAsDataURL(e.target.files[0])
+            }
+            const move = (e) => {
+                let ctx = canvas.value.getContext("2d")
+                position.value.left = e.pageX + 10
+                position.value.top = e.pageY + 10
+                let x = e.offsetX
+                let y = e.offsetY
+                let c = ctx.getImageData(x,y,1,1).data
+                color.value.rgb = `rgb(${c[0]},${c[1]},${c[2]})`
+                color.value.hex = `#${c[0].toString(16).padStart(2,"0")}${c[1].toString(16).padStart(2,"0")}${c[2].toString(16).padStart(2,"0")}`
+                getcolor(x,y)
+            }
+            const getcolor = (_x,_y) => {
+                let ctx = canvas.value.getContext("2d")
+                px.splice(0,px.length)
+                for(let i=_y-7;i<=_y+7;i++){
+                    let arr = []
+                    for(let j=_x-7;j<=_x+7;j++){
+                        let c = ctx.getImageData(j,i,1,1).data
+                        arr.push(`rgb(${c[0]},${c[1]},${c[2]})`)
+                    }
+                    px.push(arr)
+                }
+            }
+            return{canvas,input,color,move,px,position}
+        }
+    }).mount("#app")
+</script>
+</body>
+</html>

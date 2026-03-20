@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Image Compare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div>
+        <input type="range" oninput="document.documentElement.style.setProperty('--size', document.querySelector('input').value + '%')">
+        <img src="before.jpg" class="a">
+        <img src="after.jpg" class="b">
+    </div>
+</body>
+</html>
+
